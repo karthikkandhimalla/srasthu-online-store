@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Srasthu storefront
+- Product names/categories live only in src/lib/menu.ts, copied verbatim from the official menus; never add or rename items. Why: menus are the authoritative source.
+- Never show prices except the Live Counter prices from the menu; other items read "Price on request". Why: no prices were supplied.
+- Brand logo is the uploaded asset (src/assets/srasthu_logo.png.asset.json), used unmodified. Why: authoritative identity.
+- Food images are referenced via src/lib/images.ts. Why: one place to swap AI photos for real ones.
