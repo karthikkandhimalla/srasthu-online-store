@@ -1,30 +1,122 @@
-import { Heart, Plus } from "lucide-react";
+import { useState } from "react";
+import { Heart, Plus, Check, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/lib/cart";
 
-export function ProductCard({ name, desc, image, category }: { name: string; desc: string; image: string; category: string }) {
-  const { add, wish, toggleWish } = useCart();
+export function ProductCard({
+  name,
+  desc,
+  image,
+  category,
+}: {
+  name: string;
+  desc: string;
+  image: string;
+  category: string;
+}) {
+  const { addItem, wish, toggleWish, setPreviewProduct } = useCart();
+  const [selectedWeight, setSelectedWeight] = useState("500g");
+  const [isAdded, setIsAdded] = useState(false);
   const liked = wish.has(name);
+
+  const handleAdd = () => {
+    addItem({
+      name,
+      category,
+      image,
+      weight: selectedWeight,
+    });
+    setIsAdded(true);
+    toast.success(`${name} (${selectedWeight}) added to cart`);
+    setTimeout(() => setIsAdded(false), 1200);
+  };
+
+  const handleQuickView = () => {
+    setPreviewProduct({
+      name,
+      category,
+      image,
+      weight: selectedWeight,
+      quantity: 1,
+    });
+  };
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <div className="relative aspect-square overflow-hidden">
-        <img src={image} alt={name} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-        <span className="absolute top-3 left-3 rounded-full bg-secondary/90 px-3 py-1 text-[11px] font-semibold tracking-wider text-primary uppercase">{category}</span>
-        <button aria-label={`Wishlist ${name}`} onClick={() => toggleWish(name)} className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-secondary/90 text-primary transition-colors hover:bg-secondary">
-          <Heart className={`size-4 ${liked ? "fill-primary" : ""}`} />
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+      {/* Image container */}
+      <div className="relative aspect-square overflow-hidden bg-muted">
+        <img
+          src={image}
+          alt={name}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+        />
+        <span className="absolute top-3 left-3 rounded-full bg-secondary/90 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold tracking-wider text-primary uppercase shadow-xs">
+          {category}
+        </span>
+
+        {/* Quick view button */}
+        <button
+          type="button"
+          aria-label={`Quick view ${name}`}
+          onClick={handleQuickView}
+          className="absolute bottom-3 left-3 flex size-9 items-center justify-center rounded-full bg-secondary/90 backdrop-blur-xs text-chocolate opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-secondary hover:scale-105 shadow-xs"
+        >
+          <Eye className="size-4" />
+        </button>
+
+        {/* Wishlist toggle */}
+        <button
+          type="button"
+          aria-label={`Wishlist ${name}`}
+          onClick={() => toggleWish(name)}
+          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-secondary/90 backdrop-blur-xs text-primary transition-all duration-300 hover:bg-secondary hover:scale-110 active:scale-125 shadow-xs"
+        >
+          <Heart className={`size-4 transition-transform ${liked ? "fill-primary scale-110" : ""}`} />
         </button>
       </div>
+
+      {/* Card Details */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-2xl leading-tight font-semibold text-chocolate">{name}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-sm font-semibold text-primary">Price on request</span>
-          <select aria-label={`Weight for ${name}`} className="rounded-full border border-input bg-secondary px-3 py-1.5 text-xs font-medium">
-            <option>Select weight</option>
+        <h3 className="font-serif text-2xl leading-tight font-semibold text-chocolate group-hover:text-primary transition-colors">
+          {name}
+        </h3>
+        <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{desc}</p>
+
+        {/* Price & Weight Selection */}
+        <div className="mt-4 flex items-center justify-between gap-3 pt-3 border-t border-border/60">
+          <span className="text-xs font-semibold text-primary uppercase tracking-wider">Price on request</span>
+          <select
+            aria-label={`Weight for ${name}`}
+            value={selectedWeight}
+            onChange={(e) => setSelectedWeight(e.target.value)}
+            className="rounded-full border border-input bg-secondary px-3 py-1.5 text-xs font-semibold text-chocolate focus:border-primary focus:outline-none transition-colors cursor-pointer"
+          >
+            <option value="250g">250g</option>
+            <option value="500g">500g</option>
+            <option value="1kg">1 kg</option>
           </select>
         </div>
-        <button onClick={() => { add(); toast.success(`${name} added to cart`); }} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-chocolate">
-          <Plus className="size-4" /> Add to Cart
+
+        {/* Add to Cart button */}
+        <button
+          type="button"
+          onClick={handleAdd}
+          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-all duration-300 cursor-pointer ${
+            isAdded
+              ? "bg-emerald-600 text-white shadow-xs"
+              : "bg-primary text-primary-foreground hover:bg-chocolate shadow-card hover:shadow-lift"
+          }`}
+        >
+          {isAdded ? (
+            <>
+              <Check className="size-4 animate-scale-in" /> Added to Cart
+            </>
+          ) : (
+            <>
+              <Plus className="size-4" /> Add to Cart
+            </>
+          )}
         </button>
       </div>
     </article>

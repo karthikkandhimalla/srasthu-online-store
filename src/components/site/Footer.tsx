@@ -10,7 +10,15 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="inline-block rounded-2xl bg-secondary p-4">
-            <img src={logo.url} alt="Srasthu Swagruha Foods" className="h-14 w-auto" loading="lazy" />
+            <img
+              src={logo.url}
+              alt="Srasthu Swagruha Foods"
+              width={681}
+              height={274}
+              loading="lazy"
+              decoding="async"
+              className="h-14 w-auto aspect-[681/274] object-contain select-none"
+            />
           </div>
           <p className="mt-5 text-sm leading-relaxed text-primary-foreground/75">
             Authentic Telugu swagruha foods — ghee sweets, karam podulu, pickles and snacks, made the homemade way in {contact.city} since 1998.

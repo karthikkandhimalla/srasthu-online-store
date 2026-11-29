@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ScrollRestoration,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -15,6 +16,14 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "../lib/cart";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
+import { BrandIntro } from "../components/site/BrandIntro";
+import { CartDrawer } from "../components/site/CartDrawer";
+import { CheckoutModal } from "../components/site/CheckoutModal";
+import { WishlistDrawer } from "../components/site/WishlistDrawer";
+import { SearchOverlay } from "../components/site/SearchOverlay";
+import { QuickViewModal } from "../components/site/QuickViewModal";
+import { FloatingContactGroup } from "../components/site/FloatingContactGroup";
+import { BackToTop } from "../components/site/BackToTop";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -118,6 +127,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <ScrollRestoration />
         <Scripts />
       </body>
     </html>
@@ -131,9 +141,17 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
+        <BrandIntro />
         <Header />
         <Outlet />
         <Footer />
+        <CartDrawer />
+        <CheckoutModal />
+        <WishlistDrawer />
+        <SearchOverlay />
+        <QuickViewModal />
+        <FloatingContactGroup />
+        <BackToTop />
         <Toaster />
       </CartProvider>
     </QueryClientProvider>
