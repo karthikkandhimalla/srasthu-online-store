@@ -223,4 +223,26 @@ describe("E-commerce and Navbar functionality", () => {
     expect(screen.getByText("Call Us")).toBeInTheDocument();
     expect(screen.getByText("Find Our Location")).toBeInTheDocument();
   });
+
+  it("reveals and activates scroll-to-top button when user scrolls down", () => {
+    const scrollToSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    render(<FloatingContactGroup />);
+
+    // Initially at top: Back to top should not be rendered
+    expect(screen.queryByLabelText(/Scroll back to top/i)).toBeNull();
+
+    // Simulate scrolling down past 300px
+    Object.defineProperty(window, "scrollY", { value: 500, writable: true });
+    fireEvent.scroll(window);
+
+    const backToTopBtn = screen.getByLabelText(/Scroll back to top/i);
+    expect(backToTopBtn).toBeInTheDocument();
+
+    // Click it: must invoke window.scrollTo({ top: 0, behavior: 'smooth' })
+    fireEvent.click(backToTopBtn);
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+
+    scrollToSpy.mockRestore();
+  });
 });

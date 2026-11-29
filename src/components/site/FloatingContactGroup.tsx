@@ -1,4 +1,5 @@
-import { Phone, MapPin } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Phone, MapPin, ArrowUp } from "lucide-react";
 
 export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/tYgLgRBgGWfHzkQP8?g_st=ic";
 const PHONE_NUMBER = "+918179503423";
@@ -7,11 +8,51 @@ const WHATSAPP_URL = `https://wa.me/918179503423?text=${encodeURIComponent(
 )}`;
 
 export function FloatingContactGroup() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <aside
       aria-label="Floating Contact Options"
-      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2 sm:gap-2.5"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3 sm:gap-3.5 md:gap-4 pb-[env(safe-area-inset-bottom,0px)] pr-[env(safe-area-inset-right,0px)]"
     >
+      {/* 0. Scroll to Top Button - Positioned directly above Location button with consistent 12-16px gap */}
+      {showScrollTop && (
+        <div className="flex items-center group animate-fade-in">
+          <span
+            id="tooltip-back-to-top"
+            className="mr-2.5 hidden md:inline-block rounded-full bg-[#FDFBF7]/95 backdrop-blur-xs border border-[#E8D5B9] px-3.5 py-1 text-xs font-semibold text-[#642C19] shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap"
+          >
+            Back to Top
+          </span>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            aria-describedby="tooltip-back-to-top"
+            className="flex size-11 sm:size-12 md:size-13 items-center justify-center rounded-full bg-[#F7EBD5] text-[#642C19] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:bg-[#EBD9BF] hover:scale-108 active:scale-95 transition-all duration-300 cursor-pointer"
+          >
+            <ArrowUp className="size-5 sm:size-6 md:size-6.5 text-[#642C19] shrink-0" />
+          </button>
+        </div>
+      )}
+
       {/* 1. Location Button - Warm Ivory background with Dark Chocolate Brown icon */}
       <div className="flex items-center group">
         <span
