@@ -24,7 +24,7 @@ describe("BrandIntro Component", () => {
       screen.getByText(/The legacy of homemade goodness/i)
     ).toBeInTheDocument();
 
-    const logoImg = screen.getByAltText("Srasthu Swagruha Foods");
+    const logoImg = screen.getByAltText("Sri Rasthu Swagruha Foods");
     expect(logoImg).toBeInTheDocument();
     expect(logoImg).toHaveAttribute("src", logo.url);
     expect(logoImg).toHaveAttribute("width", "681");

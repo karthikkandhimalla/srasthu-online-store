@@ -1,16 +1,16 @@
 import { Phone, MapPin } from "lucide-react";
 
-const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/vB8R9JcKnBMnuH8q8?g_st=ic";
+export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/tYgLgRBgGWfHzkQP8?g_st=ic";
 const PHONE_NUMBER = "+918179503423";
 const WHATSAPP_URL = `https://wa.me/918179503423?text=${encodeURIComponent(
-  "Namaste Srasthu Swagruha Foods, I would like to enquire about placing an order."
+  "Namaste Sri Rasthu Swagruha Foods, I would like to enquire about placing an order."
 )}`;
 
 export function FloatingContactGroup() {
   return (
     <aside
       aria-label="Floating Contact Options"
-      className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2 sm:gap-2.5"
     >
       {/* 1. Location Button - Warm Ivory background with Dark Chocolate Brown icon */}
       <div className="flex items-center group">
@@ -24,11 +24,11 @@ export function FloatingContactGroup() {
           href={GOOGLE_MAPS_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Find Srasthu Swagruha Foods location on Google Maps"
+          aria-label="Find Sri Rasthu Swagruha Foods location on Google Maps"
           aria-describedby="tooltip-location"
-          className="flex size-12 md:size-13 items-center justify-center rounded-full bg-[#F7EBD5] text-[#642C19] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:bg-[#EBD9BF] hover:scale-108 active:scale-95 transition-all duration-300"
+          className="flex size-11 sm:size-12 md:size-13 items-center justify-center rounded-full bg-[#F7EBD5] text-[#642C19] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:bg-[#EBD9BF] hover:scale-108 active:scale-95 transition-all duration-300"
         >
-          <MapPin className="size-6 md:size-6.5 text-[#642C19] shrink-0" />
+          <MapPin className="size-5 sm:size-6 md:size-6.5 text-[#642C19] shrink-0" />
         </a>
       </div>
 
@@ -42,11 +42,11 @@ export function FloatingContactGroup() {
         </span>
         <a
           href={`tel:${PHONE_NUMBER}`}
-          aria-label="Call Srasthu Swagruha Foods at +91 8179503423"
+          aria-label="Call Sri Rasthu Swagruha Foods at +91 8179503423"
           aria-describedby="tooltip-call"
-          className="flex size-12 md:size-13 items-center justify-center rounded-full bg-[#F7EBD5] text-[#642C19] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:bg-[#EBD9BF] hover:scale-108 active:scale-95 transition-all duration-300"
+          className="flex size-11 sm:size-12 md:size-13 items-center justify-center rounded-full bg-[#F7EBD5] text-[#642C19] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:bg-[#EBD9BF] hover:scale-108 active:scale-95 transition-all duration-300"
         >
-          <Phone className="size-6 md:size-6.5 text-[#642C19] shrink-0" />
+          <Phone className="size-5 sm:size-6 md:size-6.5 text-[#642C19] shrink-0" />
         </a>
       </div>
 
@@ -62,9 +62,9 @@ export function FloatingContactGroup() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Chat with Srasthu Swagruha Foods on WhatsApp"
+          aria-label="Chat with Sri Rasthu Swagruha Foods on WhatsApp"
           aria-describedby="tooltip-whatsapp"
-          className="flex size-12 md:size-13 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:brightness-105 hover:scale-108 active:scale-95 transition-all duration-300 animate-pulse-gentle"
+          className="flex size-11 sm:size-12 md:size-13 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] border border-[#E8D5B9] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:brightness-105 hover:scale-108 active:scale-95 transition-all duration-300 animate-pulse-gentle"
         >
           {/* Authentic Official WhatsApp SVG Icon */}
           <svg

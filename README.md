@@ -1,10 +1,10 @@
-# Srasthu Online Store
+# Sri Rasthu Online Store
 
 IMPORTANT ASSET INSTRUCTIONS:
 
-I have uploaded the official Srasthu brand logos, product menus, food photographs and Irish Grocer website reference screenshots.
+I have uploaded the official Sri Rasthu brand logos, product menus, food photographs and Irish Grocer website reference screenshots.
 
-Treat the uploaded Srasthu logos as the authoritative brand identity.
+Treat the uploaded Sri Rasthu logos as the authoritative brand identity.
 
 Treat the uploaded menus as the authoritative source for product names and categories. Do not omit products or invent additional menu items.
 

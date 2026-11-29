@@ -55,12 +55,12 @@ export function ProductCard({
           {category}
         </span>
 
-        {/* Quick view button */}
+        {/* Quick view button - always accessible on mobile, hover-reveal on desktop */}
         <button
           type="button"
           aria-label={`Quick view ${name}`}
           onClick={handleQuickView}
-          className="absolute bottom-3 left-3 flex size-9 items-center justify-center rounded-full bg-secondary/90 backdrop-blur-xs text-chocolate opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-secondary hover:scale-105 shadow-xs"
+          className="absolute bottom-3 left-3 flex size-9 items-center justify-center rounded-full bg-secondary/95 backdrop-blur-xs text-chocolate opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-secondary hover:scale-105 shadow-xs cursor-pointer"
         >
           <Eye className="size-4" />
         </button>
@@ -70,15 +70,15 @@ export function ProductCard({
           type="button"
           aria-label={`Wishlist ${name}`}
           onClick={() => toggleWish(name)}
-          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-secondary/90 backdrop-blur-xs text-primary transition-all duration-300 hover:bg-secondary hover:scale-110 active:scale-125 shadow-xs"
+          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-secondary/95 backdrop-blur-xs text-primary transition-all duration-300 hover:bg-secondary hover:scale-110 active:scale-125 shadow-xs cursor-pointer"
         >
           <Heart className={`size-4 transition-transform ${liked ? "fill-primary scale-110" : ""}`} />
         </button>
       </div>
 
       {/* Card Details */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-serif text-2xl leading-tight font-semibold text-chocolate group-hover:text-primary transition-colors">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 className="font-serif text-xl sm:text-2xl leading-tight font-semibold text-chocolate group-hover:text-primary transition-colors">
           {name}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{desc}</p>

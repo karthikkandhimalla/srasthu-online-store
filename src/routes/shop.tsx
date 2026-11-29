@@ -9,10 +9,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Full Menu | Srasthu – Swagruha Foods" },
-      { name: "description", content: "Sweets, home food, namkeen, pickles, podi, Bengali sweets and bulk orders from Srasthu." },
-      { property: "og:title", content: "Full Menu | Srasthu – Swagruha Foods" },
-      { property: "og:description", content: "Every homemade item on the Srasthu menu." },
+      { title: "Full Menu | Sri Rasthu – Swagruha Foods" },
+      { name: "description", content: "Sweets, home food, namkeen, pickles, podi, Bengali sweets and bulk orders from Sri Rasthu." },
+      { property: "og:title", content: "Full Menu | Sri Rasthu – Swagruha Foods" },
+      { property: "og:description", content: "Every homemade item on the Sri Rasthu menu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -50,7 +50,7 @@ function Shop() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 md:py-16">
       {/* Header section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
         <div>
@@ -58,8 +58,8 @@ function Shop() {
             <span className="size-1.5 rotate-45 bg-accent" />
             <p className="text-xs font-semibold tracking-[0.28em] text-accent uppercase">Authentic Telugu Delicacies</p>
           </div>
-          <h1 className="font-serif text-5xl font-semibold text-chocolate md:text-6xl">Our Full Menu</h1>
-          <p className="mt-2 max-w-xl text-muted-foreground">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-chocolate md:text-6xl">Our Full Menu</h1>
+          <p className="mt-2 max-w-xl text-sm sm:text-base text-muted-foreground">
             Prices and weights on request — order online or message our kitchen on WhatsApp.
           </p>
         </div>
@@ -78,32 +78,32 @@ function Shop() {
       </div>
 
       {/* Category Navigation Pills (Sticky on mobile/desktop) */}
-      <div className="sticky top-16 md:top-20 z-30 -mx-6 px-6 py-3.5 bg-background/95 backdrop-blur-md border-b border-border/80 overflow-x-auto flex items-center gap-2 no-scrollbar">
+      <div className="sticky top-14 sm:top-16 md:top-20 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-background/95 backdrop-blur-md border-b border-border/80 overflow-x-auto flex items-center gap-2 no-scrollbar">
         {regular.map((c) => (
           <a
             key={c.id}
             href={`#${c.id}`}
-            className="shrink-0 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold text-chocolate hover:border-primary hover:text-primary transition-colors shadow-xs"
+            className="shrink-0 rounded-full border border-border bg-card px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-chocolate hover:border-primary hover:text-primary transition-colors shadow-xs"
           >
             {c.name}
           </a>
         ))}
         <a
           href="#live-counter"
-          className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+          className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
         >
           Live Counter (4 PM)
         </a>
         <a
           href="#bulk-orders"
-          className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
+          className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
         >
           Bulk Orders
         </a>
       </div>
 
       {/* Categories blocks */}
-      <div className="mt-12 space-y-20">
+      <div className="mt-8 sm:mt-12 space-y-12 sm:space-y-16 md:space-y-20">
         {regular.map((c) => {
           const filteredItems = trimmedQuery
             ? c.items.filter((item) => item.toLowerCase().includes(trimmedQuery))
@@ -115,18 +115,18 @@ function Shop() {
             <section
               key={c.id}
               id={c.id}
-              className="grid scroll-mt-36 gap-8 md:grid-cols-[280px_1fr] pt-4"
+              className="grid scroll-mt-32 sm:scroll-mt-36 gap-6 sm:gap-8 md:grid-cols-[280px_1fr] pt-4"
             >
               <div>
-                <div className="sticky top-36 overflow-hidden rounded-3xl border border-border bg-card shadow-card group">
+                <div className="md:sticky md:top-36 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card shadow-card group">
                   <img
                     src={categoryImage[c.id]}
                     alt={c.name}
                     loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="aspect-[21/9] sm:aspect-[16/9] md:aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="p-4 bg-card/90">
-                    <h3 className="font-serif text-2xl font-semibold text-chocolate">{c.name}</h3>
+                  <div className="p-3 sm:p-4 bg-card/90">
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-chocolate">{c.name}</h3>
                     <p className="text-xs text-muted-foreground mt-0.5">{filteredItems.length} items</p>
                   </div>
                 </div>
@@ -134,15 +134,15 @@ function Shop() {
 
               <div>
                 <div className="flex items-center justify-between border-b border-border pb-3">
-                  <h2 className="font-serif text-3xl font-semibold text-chocolate">{c.name}</h2>
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-chocolate">{c.name}</h2>
                   <span className="text-xs font-medium text-muted-foreground">Standard packs: 250g, 500g, 1kg</span>
                 </div>
 
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredItems.map((itemName) => (
                     <li
                       key={itemName}
-                      className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5 transition-all duration-200 hover:border-primary hover:shadow-xs"
+                      className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 sm:p-3.5 transition-all duration-200 hover:border-primary hover:shadow-xs"
                     >
                       <button
                         type="button"
@@ -211,7 +211,7 @@ function Shop() {
             </p>
           </div>
           <a
-            href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Namaste Srasthu, I'd like to enquire about bulk/event orders.")}`}
+            href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Namaste Sri Rasthu, I'd like to enquire about bulk/event orders.")}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-card hover:bg-chocolate transition-all shrink-0"

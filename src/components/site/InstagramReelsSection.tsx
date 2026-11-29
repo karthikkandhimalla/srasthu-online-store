@@ -121,17 +121,17 @@ export function InstagramReelsSection() {
   };
 
   return (
-    <section id="story" className="mx-auto max-w-7xl scroll-mt-32 px-6 py-16">
+    <section id="story" className="mx-auto max-w-7xl scroll-mt-32 px-5 sm:px-6 py-10 sm:py-14 md:py-18">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
+      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
         <div className="flex justify-center">
           <Eyebrow>Through Our Lens</Eyebrow>
         </div>
-        <h2 className="mt-1 font-serif text-4xl font-semibold text-chocolate md:text-5xl">
-          A Taste of Srasthu, Through Our Lens
+        <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-chocolate md:text-5xl">
+          A Taste of Sri Rasthu, Through Our Lens
         </h2>
-        <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-          From our traditional kitchen to your home, discover the flavours, preparation and homemade goodness behind every Srasthu favourite.
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+          From our traditional kitchen to your home, discover the flavours, preparation and homemade goodness behind every Sri Rasthu favourite.
         </p>
       </div>
 

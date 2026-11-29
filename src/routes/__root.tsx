@@ -94,10 +94,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Srasthu – Swagruha Foods | Homemade Telugu Sweets & Pickles" },
+      { title: "Sri Rasthu – Swagruha Foods | Homemade Telugu Sweets & Pickles" },
       { name: "description", content: "Authentic homemade Telugu sweets, snacks, pickles and podi from Warangal since 1998." },
-      { name: "author", content: "Srasthu Swagruha Foods" },
-      { property: "og:title", content: "Srasthu – Swagruha Foods | Homemade Telugu Sweets & Pickles" },
+      { name: "author", content: "Sri Rasthu Swagruha Foods" },
+      { property: "og:title", content: "Sri Rasthu – Swagruha Foods | Homemade Telugu Sweets & Pickles" },
       { property: "og:description", content: "Authentic homemade Telugu sweets, snacks, pickles and podi from Warangal since 1998." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

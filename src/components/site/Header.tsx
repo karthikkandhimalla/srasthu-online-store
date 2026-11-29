@@ -79,22 +79,22 @@ export function Header() {
             : "border-border bg-secondary/90 backdrop-blur-xs"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-6">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 sm:gap-6 px-4 sm:px-6">
           {/* Logo with explicit smooth scroll to top and locked aspect ratio */}
           <a
             href="/"
             onClick={handleLogoClick}
             className="shrink-0 cursor-pointer transition-transform duration-200 hover:scale-102 active:scale-98 relative z-20 block select-none origin-left"
-            aria-label="Srasthu home - Return to top"
+            aria-label="Sri Rasthu home - Return to top"
           >
             <img
               src={logo.url}
-              alt="Srasthu Swagruha Foods"
+              alt="Sri Rasthu Swagruha Foods"
               width={681}
               height={274}
               fetchPriority="high"
               decoding="async"
-              className="h-11 w-auto md:h-14 aspect-[681/274] object-contain pointer-events-auto shrink-0 select-none"
+              className="h-9 sm:h-11 md:h-14 w-auto aspect-[681/274] object-contain pointer-events-auto shrink-0 select-none"
             />
           </a>
 
@@ -125,36 +125,36 @@ export function Header() {
           </nav>
 
           {/* Right Action Controls */}
-          <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+          <div className="ml-auto flex items-center gap-1 sm:gap-1.5 lg:ml-0">
             <IconBtn label="Search menu" onClick={openSearch}>
-              <Search className="size-5" />
+              <Search className="size-4.5 sm:size-5" />
             </IconBtn>
 
             <IconBtn label="View Favorites" badge={wish.size} onClick={openWishlist}>
-              <Heart className={`size-5 ${wish.size > 0 ? "fill-primary text-primary" : ""}`} />
+              <Heart className={`size-4.5 sm:size-5 ${wish.size > 0 ? "fill-primary text-primary" : ""}`} />
             </IconBtn>
 
             <IconBtn label="View Cart" badge={count} onClick={openCart}>
-              <ShoppingBag className="size-5" />
+              <ShoppingBag className="size-4.5 sm:size-5" />
             </IconBtn>
 
             <button
-              className="inline-flex size-10 items-center justify-center rounded-full hover:bg-muted text-chocolate lg:hidden"
+              className="inline-flex size-9 sm:size-10 items-center justify-center rounded-full hover:bg-muted text-chocolate lg:hidden cursor-pointer"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen(!open)}
             >
-              {open ? <X className="size-6" /> : <Menu className="size-6" />}
+              {open ? <X className="size-5 sm:size-6" /> : <Menu className="size-5 sm:size-6" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {open && (
-          <nav className="grid gap-1 border-t border-border px-6 py-4 lg:hidden bg-card/95 backdrop-blur-md animate-fade-in">
+          <nav className="grid gap-1 border-t border-border px-5 py-4 lg:hidden bg-card/98 backdrop-blur-md animate-fade-in shadow-card">
             <Link
               to="/"
               onClick={handleHomeClick}
-              className="py-2.5 font-semibold text-chocolate hover:text-primary transition-colors flex items-center justify-between"
+              className="py-3 px-3 rounded-xl font-semibold text-chocolate hover:text-primary hover:bg-secondary/70 transition-colors flex items-center justify-between text-base"
             >
               <span>Home</span>
             </Link>
@@ -164,14 +164,14 @@ export function Header() {
                 to="/shop"
                 {...(n.hash ? { hash: n.hash } : {})}
                 onClick={() => setOpen(false)}
-                className="py-2.5 font-semibold text-chocolate hover:text-primary transition-colors flex items-center justify-between border-t border-border/50"
+                className="py-3 px-3 rounded-xl font-semibold text-chocolate hover:text-primary hover:bg-secondary/70 transition-colors flex items-center justify-between text-base border-t border-border/40"
               >
                 <span>{n.label}</span>
               </Link>
             ))}
-            <div className="mt-3 pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+            <div className="mt-3 pt-3 border-t border-border flex items-center justify-between px-3 text-xs text-muted-foreground">
               <span>Ordering Hotline:</span>
-              <a href={`tel:+91${contact.phones[0]}`} className="font-semibold text-primary">
+              <a href={`tel:+91${contact.phones[0]}`} className="font-semibold text-primary hover:underline">
                 {contact.phones[0]}
               </a>
             </div>
@@ -200,11 +200,11 @@ function IconBtn({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`relative inline-flex size-10 items-center justify-center rounded-full border border-transparent transition-all duration-200 hover:border-border hover:bg-card hover:scale-105 active:scale-95 cursor-pointer text-chocolate ${className}`}
+      className={`relative inline-flex size-9 sm:size-10 items-center justify-center rounded-full border border-transparent transition-all duration-200 hover:border-border hover:bg-card hover:scale-105 active:scale-95 cursor-pointer text-chocolate ${className}`}
     >
       {children}
       {badge && badge > 0 ? (
-        <span className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground shadow-xs animate-scale-in">
+        <span className="absolute -top-0.5 -right-0.5 flex size-4.5 sm:size-5 items-center justify-center rounded-full bg-primary text-[9px] sm:text-[10px] font-bold text-primary-foreground shadow-xs animate-scale-in">
           {badge}
         </span>
       ) : null}

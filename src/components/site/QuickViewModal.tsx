@@ -38,7 +38,7 @@ export function QuickViewModal() {
 
   const handleWhatsAppInquiry = () => {
     const text = encodeURIComponent(
-      `Namaste Srasthu, I am inquiring about: ${previewProduct.name} (${selectedWeight}) x ${quantity}. Please share availability and details.`
+      `Namaste Sri Rasthu, I am inquiring about: ${previewProduct.name} (${selectedWeight}) x ${quantity}. Please share availability and details.`
     );
     window.open(`https://wa.me/${contact.whatsapp}?text=${text}`, "_blank");
   };

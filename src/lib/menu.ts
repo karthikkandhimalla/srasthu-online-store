@@ -1,4 +1,4 @@
-// Product names and categories copied exactly from the official Srasthu menus.
+// Product names and categories copied exactly from the official Sri Rasthu menus.
 export type CategoryId =
   | "sweets" | "home-food" | "namkeen" | "pickles" | "podi"
   | "bengali" | "premium" | "bulk";

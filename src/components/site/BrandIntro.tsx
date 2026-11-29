@@ -1,5 +1,5 @@
 /**
- * BrandIntro – Srasthu opening logo animation.
+ * BrandIntro – Sri Rasthu opening logo animation.
  *
  * Glitch-free reload strategy:
  *
@@ -75,10 +75,10 @@ export function BrandIntro() {
 
     // Timeline:
     //  0 ms   – CSS keyframe animations play (handled by browser)
-    // 2400 ms – begin opacity-out transition (700 ms)
-    // 3100 ms – remove from DOM
-    const tExit = setTimeout(() => setIsExiting(true), 2400);
-    const tUnmount = setTimeout(() => setShouldRender(false), 3100);
+    // 2350 ms – begin opacity-out transition (700 ms)
+    // 3050 ms – remove from DOM
+    const tExit = setTimeout(() => setIsExiting(true), 2350);
+    const tUnmount = setTimeout(() => setShouldRender(false), 3050);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === " ") dismiss();
@@ -104,7 +104,7 @@ export function BrandIntro() {
   return (
     <aside
       role="status"
-      aria-label="Welcome to Srasthu Swagruha Foods"
+      aria-label="Welcome to Sri Rasthu Swagruha Foods"
       className={`fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#FDFBF7] via-[#FAF6F0] to-[#F5EFEB] px-6 select-none transition-opacity duration-700 ease-in-out ${
         isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
@@ -128,7 +128,7 @@ export function BrandIntro() {
         <div className="animate-intro-logo">
           <img
             src={logo.url}
-            alt="Srasthu Swagruha Foods"
+            alt="Sri Rasthu Swagruha Foods"
             width={681}
             height={274}
             fetchPriority="high"

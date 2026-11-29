@@ -16,7 +16,7 @@ describe("InstagramReelsSection Component", () => {
     render(<InstagramReelsSection />);
 
     // Section heading and subtitle
-    expect(screen.getByText(/A Taste of Srasthu, Through Our Lens/i)).toBeInTheDocument();
+    expect(screen.getByText(/A Taste of Sri Rasthu, Through Our Lens/i)).toBeInTheDocument();
     expect(screen.getByText(/discover the flavours, preparation and homemade goodness/i)).toBeInTheDocument();
 
     // Verify exactly 3 reel cards are rendered

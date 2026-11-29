@@ -141,14 +141,14 @@ describe("E-commerce and Navbar functionality", () => {
     expect(screen.queryByLabelText(/account/i)).toBeNull();
 
     // Verify logo image has explicit dimensions and aspect ratio to prevent reload layout shifts
-    const logoImg = screen.getByAltText("Srasthu Swagruha Foods");
+    const logoImg = screen.getByAltText("Sri Rasthu Swagruha Foods");
     expect(logoImg).toHaveAttribute("width", "681");
     expect(logoImg).toHaveAttribute("height", "274");
     expect(logoImg).toHaveAttribute("fetchpriority", "high");
     expect(logoImg.className).toContain("aspect-[681/274]");
 
     // Click Logo when on homepage "/"
-    const logoLink = screen.getByLabelText(/Srasthu home - Return to top/i);
+    const logoLink = screen.getByLabelText(/Sri Rasthu home - Return to top/i);
     expect(logoLink).toBeInTheDocument();
     fireEvent.click(logoLink);
 
@@ -165,7 +165,7 @@ describe("E-commerce and Navbar functionality", () => {
       </CartProvider>
     );
 
-    const shopLogoLink = screen.getByLabelText(/Srasthu home - Return to top/i);
+    const shopLogoLink = screen.getByLabelText(/Sri Rasthu home - Return to top/i);
     fireEvent.click(shopLogoLink);
     expect(mockNavigate).toHaveBeenCalledWith({ to: "/" });
 
@@ -202,20 +202,20 @@ describe("E-commerce and Navbar functionality", () => {
     render(<FloatingContactGroup />);
 
     // 1. WhatsApp link with authentic green button & official WhatsApp target
-    const whatsappLink = screen.getByLabelText(/Chat with Srasthu Swagruha Foods on WhatsApp/i);
+    const whatsappLink = screen.getByLabelText(/Chat with Sri Rasthu Swagruha Foods on WhatsApp/i);
     expect(whatsappLink).toBeInTheDocument();
     expect(whatsappLink).toHaveAttribute("href", expect.stringContaining("https://wa.me/918179503423"));
     expect(whatsappLink).toHaveAttribute("target", "_blank");
 
     // 2. Call link with phone dialler protocol
-    const callLink = screen.getByLabelText(/Call Srasthu Swagruha Foods at \+91 8179503423/i);
+    const callLink = screen.getByLabelText(/Call Sri Rasthu Swagruha Foods at \+91 8179503423/i);
     expect(callLink).toBeInTheDocument();
     expect(callLink).toHaveAttribute("href", "tel:+918179503423");
 
     // 3. Location link opening exact Google Maps link
-    const locationLink = screen.getByLabelText(/Find Srasthu Swagruha Foods location on Google Maps/i);
+    const locationLink = screen.getByLabelText(/Find Sri Rasthu Swagruha Foods location on Google Maps/i);
     expect(locationLink).toBeInTheDocument();
-    expect(locationLink).toHaveAttribute("href", "https://maps.app.goo.gl/vB8R9JcKnBMnuH8q8?g_st=ic");
+    expect(locationLink).toHaveAttribute("href", "https://maps.app.goo.gl/tYgLgRBgGWfHzkQP8?g_st=ic");
     expect(locationLink).toHaveAttribute("target", "_blank");
 
     // Tooltips

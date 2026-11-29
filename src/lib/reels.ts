@@ -16,7 +16,7 @@ export const instagramReels: ReelItem[] = [
     id: "DeRs8VIBYAq",
     instagramUrl: "https://www.instagram.com/reel/DeRs8VIBYAq/",
     thumbnail: "/reels/reel_1.jpg",
-    title: "1998 to 2025 – The Story of Srasthu Swagruha Foods",
+    title: "1998 to 2025 – The Story of Sri Rasthu Swagruha Foods",
     videoSrc: "/reels/reel_1.mp4",
   },
   {

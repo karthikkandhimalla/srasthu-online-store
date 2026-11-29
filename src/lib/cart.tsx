@@ -150,7 +150,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const generateOrderWhatsAppUrl = (customer: CustomerInfo) => {
-    const header = `*SRASHTU SWAGRUHA FOODS – NEW ORDER REQUEST*`;
+    const header = `*SRI RASTHU SWAGRUHA FOODS – NEW ORDER REQUEST*`;
     
     const custInfo = `*Customer Details:*
 • Name: ${customer.name}

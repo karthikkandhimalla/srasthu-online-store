@@ -109,7 +109,7 @@ export function CheckoutModal() {
           <div>
             <h2 className="font-serif text-3xl font-semibold text-chocolate">Delivery Details</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Review order of {count} item{count > 1 ? "s" : ""} from Srasthu Swagruha Foods
+              Review order of {count} item{count > 1 ? "s" : ""} from Sri Rasthu Swagruha Foods
             </p>
           </div>
           <button
@@ -284,7 +284,7 @@ export function CheckoutModal() {
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Order is sent to Srasthu WhatsApp (8179503423). Store confirms item weights, exact total, and packing.
+                    Order is sent to Sri Rasthu WhatsApp (8179503423). Store confirms item weights, exact total, and packing.
                   </p>
                 </div>
               </label>
