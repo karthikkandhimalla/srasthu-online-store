@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import { contact } from "@/lib/menu";
+import { contact, getProductPrice } from "@/lib/menu";
 
 export type CartItem = {
   name: string;
@@ -97,17 +97,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.reduce((total, i) => total + i.quantity, 0);
 
   const addItem = (item: Omit<CartItem, "quantity">, qty = 1) => {
+    const resolvedPrice = item.price ?? getProductPrice(item.name);
     setItems((prev) => {
       const idx = prev.findIndex((i) => i.name === item.name && i.weight === item.weight);
       if (idx > -1) {
         const next = [...prev];
         const existing = next[idx];
         if (existing) {
-          next[idx] = { ...existing, quantity: existing.quantity + qty };
+          const nextPrice = resolvedPrice ?? existing.price;
+          next[idx] = {
+            ...existing,
+            quantity: existing.quantity + qty,
+            ...(nextPrice ? { price: nextPrice } : {}),
+          };
         }
         return next;
       }
-      return [...prev, { ...item, quantity: qty }];
+      return [...prev, { ...item, ...(resolvedPrice ? { price: resolvedPrice } : {}), quantity: qty }];
     });
   };
 
@@ -161,7 +167,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const orderItems = items
       .map((item, idx) => {
-        const priceLabel = item.price ? ` (${item.price})` : " (Price on request)";
+        const resolvedPrice = item.price || getProductPrice(item.name);
+        const priceLabel = resolvedPrice ? ` (${resolvedPrice})` : " (Price on request)";
         return `${idx + 1}. ${item.name} [${item.weight}] × ${item.quantity}${priceLabel}`;
       })
       .join("\n");

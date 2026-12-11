@@ -21,11 +21,11 @@ export const Route = createFileRoute("/")({
 
 const bestsellers = [
   { name: "Ariselu", desc: "Jaggery & rice flour discs with sesame", image: img.ariselu, category: "Home Food" },
-  { name: "Kajukathli", desc: "Classic cashew fudge diamonds", image: img.kaju, category: "Sweets" },
+  { name: "Kaju Katli", desc: "Classic cashew fudge diamonds", image: img.kaju, category: "Sweets" },
   { name: "Bellam Gavvalu", desc: "Jaggery-glazed crunchy shells", image: img.gavvalu, category: "Home Food" },
-  { name: "Boondi", desc: "Crisp, spiced savoury pearls", image: img.boondi, category: "Namkeen" },
-  { name: "Karivepaku Karam", desc: "Curry leaf spice powder", image: img.karivepaku, category: "Podi" },
-  { name: "Mamidi Kaya Pickle", desc: "Raw mango pickle, Andhra style", image: img.mamidi, category: "Pickles" },
+  { name: "Boondhi", desc: "Crisp, spiced savoury pearls", image: img.boondi, category: "Namkeen" },
+  { name: "All Podis", desc: "Traditional homemade spice powders", image: img.karivepaku, category: "Podi" },
+  { name: "All Veg Pickles", desc: "Authentic homemade Andhra veg pickles", image: img.mamidi, category: "Pickles" },
 ];
 
 // Sample testimonials for demonstration until verified customer submissions are curated

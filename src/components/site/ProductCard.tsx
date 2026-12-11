@@ -2,22 +2,26 @@ import { useState } from "react";
 import { Heart, Plus, Check, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/lib/cart";
+import { getProductPrice } from "@/lib/menu";
 
 export function ProductCard({
   name,
   desc,
   image,
   category,
+  price,
 }: {
   name: string;
   desc: string;
   image: string;
   category: string;
+  price?: string;
 }) {
   const { addItem, wish, toggleWish, setPreviewProduct } = useCart();
   const [selectedWeight, setSelectedWeight] = useState("500g");
   const [isAdded, setIsAdded] = useState(false);
   const liked = wish.has(name);
+  const displayPrice = price ?? getProductPrice(name);
 
   const handleAdd = () => {
     addItem({
@@ -25,6 +29,7 @@ export function ProductCard({
       category,
       image,
       weight: selectedWeight,
+      ...(displayPrice ? { price: displayPrice } : {}),
     });
     setIsAdded(true);
     toast.success(`${name} (${selectedWeight}) added to cart`);
@@ -38,6 +43,7 @@ export function ProductCard({
       image,
       weight: selectedWeight,
       quantity: 1,
+      ...(displayPrice ? { price: displayPrice } : {}),
     });
   };
 
@@ -85,7 +91,11 @@ export function ProductCard({
 
         {/* Price & Weight Selection */}
         <div className="mt-4 flex items-center justify-between gap-3 pt-3 border-t border-border/60">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider">Price on request</span>
+          {displayPrice ? (
+            <span className="text-sm font-bold text-primary">{displayPrice}</span>
+          ) : (
+            <span className="text-xs font-semibold text-primary uppercase tracking-wider">Price on request</span>
+          )}
           <select
             aria-label={`Weight for ${name}`}
             value={selectedWeight}

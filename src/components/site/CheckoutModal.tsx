@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, MessageCircle, AlertCircle, QrCode, ShieldCheck, MapPin, User, Phone } from "lucide-react";
 import { useCart, type CustomerInfo } from "@/lib/cart";
+import { getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
 
 type FormErrors = {
@@ -130,7 +131,7 @@ export function CheckoutModal() {
                 <span className="font-medium text-chocolate">
                   {item.name} ({item.weight}) × {item.quantity}
                 </span>
-                <span className="text-primary font-semibold">{item.price || "Price on request"}</span>
+                <span className="text-primary font-semibold">{item.price || getProductPrice(item.name) || "Price on request"}</span>
               </div>
             ))}
           </div>

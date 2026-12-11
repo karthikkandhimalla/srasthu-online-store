@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, X, ArrowRight, Plus } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { categories } from "@/lib/menu";
+import { categories, getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
 import { img } from "@/lib/images";
 
@@ -33,6 +33,7 @@ export function SearchOverlay() {
       name: itemName,
       category: cat.name,
       categoryId: cat.id,
+      price: getProductPrice(itemName),
     }))
   );
 
@@ -45,12 +46,13 @@ export function SearchOverlay() {
       )
     : [];
 
-  const handleAdd = (name: string, category: string) => {
+  const handleAdd = (name: string, category: string, price?: string) => {
     addItem({
       name,
       category,
       image: img.hero,
       weight: "500g",
+      ...(price ? { price } : {}),
     });
     toast.success(`${name} added to cart`);
   };
@@ -78,7 +80,7 @@ export function SearchOverlay() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ariselu, kajukatli, pickles, podi..."
+            placeholder="Search ariselu, kaju katli, pickles, podi..."
             className="flex-1 bg-transparent text-lg font-medium text-chocolate outline-none placeholder:text-muted-foreground"
           />
           <button
@@ -98,7 +100,7 @@ export function SearchOverlay() {
                 Popular Searches
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {["Ariselu", "Kajukathli", "Bellam Gavvalu", "Avakaya", "Karivepaku Karam", "Sunnundalu", "Bandar Laddu"].map((term) => (
+                {["Ariselu", "Kaju Katli", "Bellam Gavvalu", "All Veg Pickles", "All Podis", "Sunnunda", "Gulab Jamun"].map((term) => (
                   <button
                     key={term}
                     onClick={() => setQuery(term)}
@@ -133,11 +135,16 @@ export function SearchOverlay() {
                     <span className="inline-block text-[11px] font-medium text-primary/80 uppercase tracking-wider">
                       {r.category}
                     </span>
+                    {r.price && (
+                      <span className="ml-2 inline-block text-xs font-bold text-primary">
+                        {r.price}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => handleAdd(r.name, r.category)}
+                      onClick={() => handleAdd(r.name, r.category, r.price)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-chocolate hover:bg-primary hover:text-primary-foreground transition-colors"
                     >
                       <Plus className="size-3.5" /> Add

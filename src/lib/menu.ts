@@ -1,22 +1,300 @@
-// Product names and categories copied exactly from the official Sri Rasthu menus.
+// Product names, categories, and approved prices for Sri Rasthu Swagruha Foods.
 export type CategoryId =
   | "sweets" | "home-food" | "namkeen" | "pickles" | "podi"
   | "bengali" | "premium" | "bulk";
 
-export type Category = { id: CategoryId; name: string; short: string; bulkOnly?: boolean; items: string[] };
+export type Category = {
+  id: CategoryId;
+  name: string;
+  short: string;
+  bulkOnly?: boolean;
+  note?: string;
+  items: string[];
+};
 
 export const categories: Category[] = [
-  { id: "sweets", name: "Traditional Sweets", short: "Sweets", items: ["Kalakand","Ajmeer Kalakand","Malai Burfi","Badam Burfi","Cova Peda","Mothichur Laddu","Laddu","Sana Boondhi Laddu","Badusha","Mysorepak","Milk Mysorepak","Kajukathli","Kaju Pista Roll","Kaju Pakam","Putharekulu (Bellam)","Putharekulu (Sugar)","Dryfruit Laddu","Ragi Laddu","Sununda","Millets Laddu","Palli Laddu","Nuvulu Laddu"] },
-  { id: "home-food", name: "Home Food", short: "Home Food", items: ["Sakinalu","Karam Sakinalu","Chekodilu","Chinna Chekodilu","Star Murukulu","Biyyam Pindi Murukulu","Senagapindi Murukulu","Minapa Pappu Murukulu","Palli Garelu (Karappodi)","Palli Garelu (Pachi Mirchi Karam)","Ariselu","Nuvvula Ariselu","Garijelu (Kobbari Chakkara)","Garijelu (Nuvvula Bellam)","Kova Garijelu","Bellam Gavvalu","Karam Gavvalu","Karam Poosa","Rose Cakes / Cookies"] },
-  { id: "namkeen", name: "Namkeen Items", short: "Namkeen", items: ["Boondi","Kaara Mixture","Masala Palli","Green Batani","Kabuli Senaga","Masala Bobbarlu","Kaju Kara","Special Dalmoot","Makka Atukulu Chudwa","Nuts Kara","Aloo Chips","Barik Sev","Gati Papad","Palli Pakodi","Navaratan Kara"] },
-  { id: "pickles", name: "Pickles", short: "Pickles", items: ["Mamidi Kaya Pickle","Chintakaya Pickle","Nimmakaya Pickle","Gongura Pickle","Tomato Pickle","Budankaya Pickle","Kakara Kaya Pickle","Usiri Kaya Pickle","Chicken Pickle","Chicken Boneless Pickle","Chicken Tokku","Mutton Pickle","Mutton Boneless Pickle","Chepa Pickle","Royyala Pickle","Mango Nuvula Pickle","Avva Mango Pickle","Cauliflower Pickle","Vankaya Pickle"] },
-  { id: "podi", name: "Podi Items", short: "Podi", items: ["Putnala Karam","Pesara Karam","Munagaku Karam","Karivepaku Karam","Chennangi Karam","Vellulli Karam","Kothimeera Karam","Idli Karam","Nuvvula Karam","Palli Karam","Pudina Karam","Kandi Karam","Kobbari Karam"] },
-  { id: "bengali", name: "Bengali Sweets", short: "Bengali", bulkOnly: true, items: ["Rasmalai","Rasgulla","Raj Bog","Chumchum","Dry Fruit Cream Roll","Bengali Cream Chop","Malai Chena / Chena Piece","Malai Chumchum","Cream Roll","Malai Sandwich"] },
-  { id: "premium", name: "Premium Bengali Sweets", short: "Premium", bulkOnly: true, items: ["Mango Matki","Blueberry Panacota","Banana Bonanza","Orange Alaska","Angoor Malai","Apricot Rabdi","Sitaphal Chum Chum","Litchi Matki","Nutella Litchi Matki","Pomegranate Blush","Cofee Nut Velvet","Hazel Bliss","Litchi Chum Chum","Golden Malt","Berry Bloom","Chiku Tikiya"] },
-  { id: "bulk", name: "Bulk Order Menu", short: "Bulk Orders", bulkOnly: true, items: ["Junnu","Flavoured Junnu","Mango Junnu","Butterscotch Junnu","Black Current Junnu","Strawberry Junnu","Blueberry Junnu","Banana Junnu","Pinepapple Junnu","Coconut Junnu in Coconut Shell"] },
+  {
+    id: "sweets",
+    name: "Traditional Sweets",
+    short: "Sweets",
+    items: [
+      "Kalakand",
+      "Ameer Kalakand",
+      "Malai Burfi",
+      "Badam Burfi",
+      "Kova Peda",
+      "Mothichoor Laddu",
+      "Laddu",
+      "Sanna Boondi Laddu",
+      "Badusha",
+      "Mysore Pak",
+      "Milk Mysore Pak",
+      "Kaju Katli",
+      "Kaju Pista Roll",
+      "Kaju Chocolate Ball",
+      "Kaju Pakam",
+      "Dry Fruit Laddu",
+      "Ragi Laddu",
+      "Sunnunda",
+      "Millets Laddu",
+      "Palli Laddu",
+      "Nuvvula Laddu",
+      "Gulab Jamun",
+      "Kala Jamun",
+      "Putharekulu (Sugar)",
+      "Putharekulu (Bellam)",
+    ],
+  },
+  {
+    id: "home-food",
+    name: "Home Food",
+    short: "Home Food",
+    items: [
+      "Sakinalu",
+      "Karam Sakinalu",
+      "Chekodilu",
+      "Chinna Chekodilu",
+      "Star Murukulu",
+      "Biyyam Pindi Murukulu",
+      "Senaga Pindi Murukulu",
+      "Minapa Pappu Murukulu",
+      "Carrot Murukulu",
+      "Palli Garelu (Karappodi)",
+      "Palli Garelu (Pachi Mirchi Karam)",
+      "Beetroot Garelu",
+      "Ariselu",
+      "Nuvvula Ariselu",
+      "Garijelu (Kobbari Chakkara)",
+      "Garijelu (Nuvvula Bellam)",
+      "Kova Garijelu",
+      "Bellam Gavvalu",
+      "Karam Gavvalu",
+      "Karam Poosa",
+      "Rose Cakes / Cookies",
+    ],
+  },
+  {
+    id: "namkeen",
+    name: "Namkeen Items",
+    short: "Namkeen",
+    items: [
+      "Boondhi",
+      "Kara Mixture",
+      "Masala Palli",
+      "Green Batani",
+      "Kabuli Chena",
+      "Masala Bobbalu",
+      "Kaju Kara / Masala Kaju",
+      "Special Dal Moth",
+      "Makka Atukula Chudwa",
+      "Aloo Chips",
+      "Barik Sev",
+      "Gatti Papad",
+      "Palli Pakodi",
+      "Navaratan Kara",
+    ],
+  },
+  {
+    id: "pickles",
+    name: "Pickles",
+    short: "Pickles",
+    items: [
+      "All Veg Pickles",
+      "Chicken Bone Pickle",
+      "Chicken Boneless Pickle",
+      "Chicken Tokku",
+      "Mutton Pickle",
+      "Mutton Boneless Pickle",
+      "Chepa Pickle",
+      "Royyala Pickle",
+    ],
+  },
+  {
+    id: "podi",
+    name: "Podi Items",
+    short: "Podi",
+    items: ["All Podis"],
+  },
+  {
+    id: "bengali",
+    name: "Bengali Sweets",
+    short: "Bengali",
+    bulkOnly: true,
+    items: [
+      "Rasmalai",
+      "Rasgulla",
+      "Raj Bhog",
+      "Chum Chum",
+      "Dry Fruit Cream Roll",
+      "Bengali Cream Chop",
+      "Chena Piece / Malai Chena",
+      "Cream Roll",
+      "Malai Sandwich",
+      "Malai Chum Chum",
+      "Jamun Sandwich",
+    ],
+  },
+  {
+    id: "premium",
+    name: "Premium Bengali Sweets",
+    short: "Premium",
+    bulkOnly: true,
+    note: "Available on pre-order only · Minimum order: 10 pieces",
+    items: [
+      "Mango Matka",
+      "Blueberry",
+      "Banana",
+      "Orange",
+      "Apricot Rabdi",
+      "Sitaphal Chum Chum",
+      "Litchi Matka",
+      "Nutella Litchi Matka",
+      "Pomegranate Blueberry",
+      "Coffee Nut Velvet",
+      "Hazel Bliss",
+      "Litchi Chum Chum",
+      "Golden Malt",
+      "Berry Blossom",
+      "Chikoo Tikkiya",
+    ],
+  },
+  {
+    id: "bulk",
+    name: "Bulk Order Menu",
+    short: "Bulk Orders",
+    bulkOnly: true,
+    note: "Available on pre-order only · Minimum order: 2 litres (Junnu)",
+    items: [
+      "Junnu",
+      "Flavoured Junnu",
+      "Mango Butterscotch",
+      "Coconut Junnu in Coconut Shell",
+    ],
+  },
 ];
 
-// Prices here are the only prices on the menu.
+export const productPrices: Record<string, string> = {
+  // Traditional Sweets
+  "Kalakand": "₹520",
+  "Ameer Kalakand": "₹560",
+  "Malai Burfi": "₹520",
+  "Badam Burfi": "₹520",
+  "Kova Peda": "₹440",
+  "Mothichoor Laddu": "₹480",
+  "Laddu": "₹400",
+  "Sanna Boondi Laddu": "₹400",
+  "Badusha": "₹360",
+  "Mysore Pak": "₹360",
+  "Milk Mysore Pak": "₹520",
+  "Kaju Katli": "₹1,100",
+  "Kaju Pista Roll": "₹1,200",
+  "Kaju Chocolate Ball": "₹1,200",
+  "Kaju Pakam": "₹1,100",
+  "Dry Fruit Laddu": "₹1,200",
+  "Ragi Laddu": "₹600",
+  "Sunnunda": "₹600",
+  "Millets Laddu": "₹600",
+  "Palli Laddu": "₹400",
+  "Nuvvula Laddu": "₹400",
+  "Gulab Jamun": "₹480/kg",
+  "Kala Jamun": "₹480/kg",
+  "Putharekulu (Sugar)": "₹125",
+  "Putharekulu (Bellam)": "₹125",
+
+  // Home Food
+  "Sakinalu": "₹360",
+  "Karam Sakinalu": "₹400",
+  "Chekodilu": "₹360",
+  "Chinna Chekodilu": "₹360",
+  "Star Murukulu": "₹360",
+  "Biyyam Pindi Murukulu": "₹360",
+  "Senaga Pindi Murukulu": "₹360",
+  "Minapa Pappu Murukulu": "₹360",
+  "Carrot Murukulu": "₹360",
+  "Palli Garelu (Karappodi)": "₹360",
+  "Palli Garelu (Pachi Mirchi Karam)": "₹360",
+  "Beetroot Garelu": "₹360",
+  "Ariselu": "₹360",
+  "Nuvvula Ariselu": "₹400",
+  "Garijelu (Kobbari Chakkara)": "₹400",
+  "Garijelu (Nuvvula Bellam)": "₹400",
+  "Kova Garijelu": "₹600",
+  "Bellam Gavvalu": "₹400",
+  "Karam Gavvalu": "₹400",
+  "Karam Poosa": "₹360",
+  "Rose Cakes / Cookies": "₹90/200g packet",
+
+  // Namkeen Items
+  "Boondhi": "₹360",
+  "Kara Mixture": "₹360",
+  "Masala Palli": "₹360",
+  "Green Batani": "₹360",
+  "Kabuli Chena": "₹360",
+  "Masala Bobbalu": "₹360",
+  "Kaju Kara / Masala Kaju": "₹1,400",
+  "Special Dal Moth": "₹360",
+  "Makka Atukula Chudwa": "₹360",
+  "Aloo Chips": "₹500/kg",
+  "Barik Sev": "₹360/kg",
+  "Gatti Papad": "₹360/kg",
+  "Palli Pakodi": "₹360/kg",
+  "Navaratan Kara": "₹600/kg",
+
+  // Pickles
+  "All Veg Pickles": "₹600/kg",
+  "Chicken Bone Pickle": "₹1,100/kg",
+  "Chicken Boneless Pickle": "₹1,300/kg",
+  "Chicken Tokku": "₹1,200/kg",
+  "Mutton Pickle": "₹1,800/kg",
+  "Mutton Boneless Pickle": "₹2,100/kg",
+  "Chepa Pickle": "₹2,000/kg",
+  "Royyala Pickle": "₹2,000/kg",
+
+  // Podi Items
+  "All Podis": "₹700/kg",
+
+  // Bengali Sweets
+  "Rasmalai": "₹50",
+  "Rasgulla": "₹30",
+  "Raj Bhog": "₹30",
+  "Chum Chum": "₹700",
+  "Dry Fruit Cream Roll": "₹700",
+  "Bengali Cream Chop": "₹700",
+  "Chena Piece / Malai Chena": "₹50/cup",
+  "Cream Roll": "₹700",
+  "Malai Sandwich": "₹720",
+  "Malai Chum Chum": "₹720",
+  "Jamun Sandwich": "₹600",
+
+  // Premium Bengali Sweets
+  "Mango Matka": "₹60/piece",
+  "Blueberry": "₹60/piece",
+  "Banana": "₹60/piece",
+  "Orange": "₹60/piece",
+  "Apricot Rabdi": "₹80/piece",
+  "Sitaphal Chum Chum": "₹60/piece",
+  "Litchi Matka": "₹80/piece",
+  "Nutella Litchi Matka": "₹80/piece",
+  "Pomegranate Blueberry": "₹80/piece",
+  "Coffee Nut Velvet": "₹80/piece",
+  "Hazel Bliss": "₹60/piece",
+  "Litchi Chum Chum": "₹80/piece",
+  "Golden Malt": "₹60/piece",
+  "Berry Blossom": "₹80/piece",
+  "Chikoo Tikkiya": "₹80/piece",
+
+  // Bulk Order Menu
+  "Junnu": "₹500/litre",
+  "Flavoured Junnu": "₹600/litre",
+  "Mango Butterscotch": "₹600/litre",
+  "Coconut Junnu in Coconut Shell": "₹100/piece",
+};
+
+export function getProductPrice(name: string): string | undefined {
+  return productPrices[name];
+}
+
+// Live Counter pricing
 export const liveCounter = [
   { name: "Sarvapindi", price: "₹40 each" },
   { name: "Cova Bakshalu", price: "₹30 piece" },
@@ -30,3 +308,4 @@ export const contact = {
   whatsapp: "918179503423",
   city: "Warangal",
 };
+    

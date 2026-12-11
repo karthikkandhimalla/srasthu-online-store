@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle, Plus, Search } from "lucide-react";
-import { categories, contact, liveCounter } from "@/lib/menu";
+import { categories, contact, getProductPrice, liveCounter } from "@/lib/menu";
 import { categoryImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
@@ -29,23 +29,27 @@ function Shop() {
 
   const trimmedQuery = filterQuery.trim().toLowerCase();
 
-  const handleQuickAdd = (itemName: string, categoryName: string, categoryId: string) => {
+  const handleQuickAdd = (itemName: string, categoryName: string, categoryId: string, explicitPrice?: string) => {
+    const price = explicitPrice ?? getProductPrice(itemName);
     addItem({
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
       weight: "500g",
+      ...(price ? { price } : {}),
     });
     toast.success(`${itemName} (500g) added to cart`);
   };
 
   const handlePreview = (itemName: string, categoryName: string, categoryId: string) => {
+    const price = getProductPrice(itemName);
     setPreviewProduct({
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
       weight: "500g",
       quantity: 1,
+      ...(price ? { price } : {}),
     });
   };
 
@@ -60,7 +64,7 @@ function Shop() {
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-chocolate md:text-6xl">Our Full Menu</h1>
           <p className="mt-2 max-w-xl text-sm sm:text-base text-muted-foreground">
-            Prices and weights on request — order online or message our kitchen on WhatsApp.
+            Handcrafted homemade delicacies — order online or message our kitchen on WhatsApp.
           </p>
         </div>
 
@@ -139,28 +143,32 @@ function Shop() {
                 </div>
 
                 <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredItems.map((itemName) => (
-                    <li
-                      key={itemName}
-                      className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 sm:p-3.5 transition-all duration-200 hover:border-primary hover:shadow-xs"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => handlePreview(itemName, c.name, c.id)}
-                        className="text-left font-medium text-chocolate text-sm group-hover:text-primary transition-colors flex-1 cursor-pointer"
+                  {filteredItems.map((itemName) => {
+                    const price = getProductPrice(itemName);
+                    return (
+                      <li
+                        key={itemName}
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 sm:p-3.5 transition-all duration-200 hover:border-primary hover:shadow-xs"
                       >
-                        {itemName}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleQuickAdd(itemName, c.name, c.id)}
-                        aria-label={`Add ${itemName} to cart`}
-                        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 cursor-pointer"
-                      >
-                        <Plus className="size-4" />
-                      </button>
-                    </li>
-                  ))}
+                        <button
+                          type="button"
+                          onClick={() => handlePreview(itemName, c.name, c.id)}
+                          className="text-left font-medium text-chocolate text-sm group-hover:text-primary transition-colors flex-1 cursor-pointer"
+                        >
+                          <span className="block">{itemName}</span>
+                          {price && <span className="block text-xs font-semibold text-primary mt-0.5">{price}</span>}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleQuickAdd(itemName, c.name, c.id, price)}
+                          aria-label={`Add ${itemName} to cart`}
+                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 cursor-pointer"
+                        >
+                          <Plus className="size-4" />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </section>
@@ -188,7 +196,7 @@ function Shop() {
                 <span className="text-sm font-bold text-primary">{l.price}</span>
                 <button
                   type="button"
-                  onClick={() => handleQuickAdd(l.name, "Live Counter", "sweets")}
+                  onClick={() => handleQuickAdd(l.name, "Live Counter", "sweets", l.price)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-chocolate hover:text-primary"
                 >
                   <Plus className="size-3.5" /> Order
@@ -233,24 +241,32 @@ function Shop() {
               </div>
               <div>
                 <h3 className="font-serif text-3xl font-semibold text-chocolate">{c.name}</h3>
-                <p className="text-xs font-medium text-accent mt-1 uppercase tracking-wider">Available on pre-order only</p>
+                <p className="text-xs font-medium text-accent mt-1 uppercase tracking-wider">
+                  {c.note || "Available on pre-order only"}
+                </p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {c.items.map((i) => (
-                    <li
-                      key={i}
-                      className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 font-medium text-chocolate text-sm transition-colors hover:border-accent"
-                    >
-                      <span>{i}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleQuickAdd(i, c.name, c.id)}
-                        aria-label={`Order ${i}`}
-                        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-accent hover:bg-accent hover:text-accent-foreground transition-all"
+                  {c.items.map((i) => {
+                    const price = getProductPrice(i);
+                    return (
+                      <li
+                        key={i}
+                        className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 font-medium text-chocolate text-sm transition-colors hover:border-accent"
                       >
-                        <Plus className="size-3.5" />
-                      </button>
-                    </li>
-                  ))}
+                        <div className="flex-1 pr-2">
+                          <span className="block">{i}</span>
+                          {price && <span className="block text-xs font-semibold text-primary mt-0.5">{price}</span>}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleQuickAdd(i, c.name, c.id, price)}
+                          aria-label={`Order ${i}`}
+                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-accent hover:bg-accent hover:text-accent-foreground transition-all"
+                        >
+                          <Plus className="size-3.5" />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </section>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Heart, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
 import { img } from "@/lib/images";
 
@@ -22,11 +23,13 @@ export function WishlistDrawer() {
   const wishlistArray = Array.from(wish);
 
   const handleMoveToCart = (name: string) => {
+    const price = getProductPrice(name);
     addItem({
       name,
       category: "Specialties",
       image: img.hero,
       weight: "500g",
+      ...(price ? { price } : {}),
     });
     toggleWish(name);
     toast.success(`${name} moved to cart`);
@@ -90,7 +93,7 @@ export function WishlistDrawer() {
               <div key={name} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
                 <div className="flex-1">
                   <h4 className="font-semibold text-chocolate text-base leading-tight">{name}</h4>
-                  <p className="text-xs text-muted-foreground mt-0.5">Price on request</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{getProductPrice(name) || "Price on request"}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button

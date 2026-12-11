@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Trash2, Plus, Minus, ShoppingBag, MessageCircle } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { getProductPrice } from "@/lib/menu";
 
 export function CartDrawer() {
   const { items, count, isCartOpen, closeCart, updateQuantity, removeItem, clearCart, openCheckout } = useCart();
@@ -92,7 +93,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <p className="text-xs font-medium text-primary mt-0.5">Weight: {item.weight}</p>
-                      <p className="text-xs text-muted-foreground">{item.price || "Price on request"}</p>
+                      <p className="text-xs text-muted-foreground">{item.price || getProductPrice(item.name) || "Price on request"}</p>
                     </div>
 
                     <div className="flex items-center justify-between mt-3">
