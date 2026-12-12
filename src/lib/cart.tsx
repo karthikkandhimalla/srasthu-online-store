@@ -17,7 +17,6 @@ export type CustomerInfo = {
   city: string;
   pincode: string;
   instructions: string;
-  paymentMethod: "whatsapp_confirm" | "phonepe_advance";
 };
 
 type Ctx = {
@@ -177,14 +176,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ? `\n*Instructions:* ${customer.instructions.trim()}`
       : "";
 
-    const paymentNote =
-      customer.paymentMethod === "phonepe_advance"
-        ? `*Payment Preference:* Advance Payment via PhonePe (Awaiting QR & confirmed advance amount)`
-        : `*Payment Preference:* Confirm order & price via WhatsApp`;
-
     const footer = `\n_Note: Please confirm final pricing, item availability, and delivery charges. Thank you!_`;
 
-    const fullMessage = `${header}\n\n${custInfo}\n\n*Order Items (${count} total):*\n${orderItems}${notes}\n\n${paymentNote}${footer}`;
+    const fullMessage = `${header}\n\n${custInfo}\n\n*Order Items (${count} total):*\n${orderItems}${notes}\n${footer}`;
 
     return `https://wa.me/918179503423?text=${encodeURIComponent(fullMessage)}`;
   };

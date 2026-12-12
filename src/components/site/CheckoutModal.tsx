@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, MessageCircle, AlertCircle, QrCode, ShieldCheck, MapPin, User, Phone } from "lucide-react";
 import { useCart, type CustomerInfo } from "@/lib/cart";
 import { getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
+
+const upiId = "Q132195282@ybl";
+const paymentTarget = `pay?pa=${encodeURIComponent(upiId)}&pn=PhonePeMerchant&cu=INR`;
 
 type FormErrors = {
   name?: string;
@@ -13,6 +16,7 @@ type FormErrors = {
 };
 
 export function CheckoutModal() {
+  const qrDialog = useRef<HTMLDialogElement>(null);
   const { isCheckoutOpen, closeCheckout, items, count, generateOrderWhatsAppUrl } = useCart();
 
   const [formData, setFormData] = useState<CustomerInfo>({
@@ -22,7 +26,6 @@ export function CheckoutModal() {
     city: "Warangal",
     pincode: "",
     instructions: "",
-    paymentMethod: "whatsapp_confirm",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -30,13 +33,22 @@ export function CheckoutModal() {
   useEffect(() => {
     if (!isCheckoutOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeCheckout();
+      if (e.key === "Escape" && !qrDialog.current?.open) closeCheckout();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isCheckoutOpen, closeCheckout]);
 
   if (!isCheckoutOpen) return null;
+
+  const android = /Android/i.test(navigator.userAgent);
+  const qrFallback = encodeURIComponent(new URL("/phonepe-qr.png", window.location.origin).href);
+
+  function paymentLink(phonePe: boolean) {
+    if (!android) return phonePe ? `phonepe://${paymentTarget}` : `upi://${paymentTarget}`;
+    const app = phonePe ? "package=com.phonepe.app;" : "";
+    return `intent://${paymentTarget}#Intent;scheme=upi;${app}S.browser_fallback_url=${qrFallback};end`;
+  }
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -253,75 +265,59 @@ export function CheckoutModal() {
             />
           </div>
 
-          {/* Payment Method Selector */}
-          <div className="pt-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-chocolate mb-2">
-              Payment & Order Option
-            </label>
-            <div className="space-y-2.5">
-              {/* WhatsApp Standard Option */}
-              <label
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
-                  formData.paymentMethod === "whatsapp_confirm"
-                    ? "border-emerald-600 bg-emerald-50/50"
-                    : "border-border bg-secondary/50 hover:border-primary/50"
-                }`}
+          <section className="rounded-2xl border border-violet-200 bg-white p-3.5">
+            <h3 className="flex items-center gap-3 text-sm font-semibold text-chocolate">
+              <QrCode className="size-4 text-violet-800" />
+              Pay by PhonePe or UPI
+            </h3>
+            <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                aria-label="Zoom in on payment QR code"
+                onClick={() => qrDialog.current?.showModal()}
+                className="w-52 max-w-full shrink-0 cursor-zoom-in rounded-lg"
               >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="whatsapp_confirm"
-                  checked={formData.paymentMethod === "whatsapp_confirm"}
-                  onChange={() => setFormData({ ...formData, paymentMethod: "whatsapp_confirm" })}
-                  className="mt-1 size-4 accent-emerald-600"
-                />
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-chocolate text-sm">
-                      Direct WhatsApp Order & Confirmation
-                    </span>
-                    <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold">
-                      Recommended
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Order is sent to Sri Rasthu WhatsApp (8179503423). Store confirms item weights, exact total, and packing.
-                  </p>
-                </div>
-              </label>
-
-              {/* PhonePe Advance Payment Option (Awaiting QR Configuration) */}
-              <label
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
-                  formData.paymentMethod === "phonepe_advance"
-                    ? "border-primary bg-primary/5"
-                    : "border-border bg-secondary/50 hover:border-primary/50"
-                }`}
+                <img src="/phonepe-qr.png" alt="Sri Rasthu UPI QR code" width={960} height={1280} />
+              </button>
+              <dialog
+                ref={qrDialog}
+                aria-label="Sri Rasthu payment QR code"
+                className="m-auto rounded-xl bg-white backdrop:bg-black/75"
+                onClick={() => qrDialog.current?.close()}
               >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="phonepe_advance"
-                  checked={formData.paymentMethod === "phonepe_advance"}
-                  onChange={() => setFormData({ ...formData, paymentMethod: "phonepe_advance" })}
-                  className="mt-1 size-4 accent-primary"
-                />
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-chocolate text-sm flex items-center gap-1.5">
-                      <QrCode className="size-4 text-primary" /> PhonePe Advance Payment
-                    </span>
-                    <span className="rounded-full bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 text-[10px] font-semibold">
-                      Awaiting Store QR Configuration
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Advance amount is decided by the owner based on package weight. Once the official PhonePe QR is configured by the owner, you will scan and share the receipt on WhatsApp. Payment is verified manually.
-                  </p>
-                </div>
-              </label>
+                <button
+                  type="button"
+                  aria-label="Close enlarged QR code"
+                  className="block cursor-zoom-out"
+                >
+                  <img
+                    src="/phonepe-qr.png"
+                    alt="Scan to pay Sri Rasthu with a UPI app"
+                    className="max-h-[88dvh] max-w-[92vw] object-contain"
+                  />
+                  <X className="absolute right-2 top-2 size-8 rounded-full bg-white p-1 text-chocolate" />
+                </button>
+              </dialog>
+              <div className="flex flex-col gap-2 text-center text-sm">
+                <p className="font-semibold text-chocolate">UPI ID: {upiId}</p>
+                <p className="text-xs text-muted-foreground">
+                  Scan the QR with your UPI app. Share your receipt on WhatsApp for verification.
+                </p>
+                <a
+                  href={paymentLink(true)}
+                  className="rounded-full bg-[#5f259f] px-4 py-3 font-semibold text-white"
+                >
+                  Open PhonePe
+                </a>
+                <a
+                  href={paymentLink(false)}
+                  className="py-2 font-medium text-violet-800 underline"
+                >
+                  Open a UPI app
+                </a>
+              </div>
             </div>
-          </div>
+          </section>
 
           {/* Notice */}
           <div className="flex items-start gap-2.5 rounded-2xl border border-primary/20 bg-primary/5 p-3.5 text-xs text-chocolate/80">
