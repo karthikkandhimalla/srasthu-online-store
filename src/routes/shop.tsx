@@ -66,6 +66,10 @@ function Shop() {
           <p className="mt-2 max-w-xl text-sm sm:text-base text-muted-foreground">
             Handcrafted homemade delicacies — order online or message our kitchen on WhatsApp.
           </p>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-chocolate">
+            <strong>Note:</strong> Prices may vary with the season and the availability of raw
+            materials. Please confirm prices when placing your order.
+          </p>
         </div>
 
         {/* In-page filter search */}
