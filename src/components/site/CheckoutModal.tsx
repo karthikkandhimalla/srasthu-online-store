@@ -4,6 +4,30 @@ import { useCart, type CustomerInfo } from "@/lib/cart";
 import { getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
 
+const currency = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 0,
+});
+
+const kgByWeight: Record<string, number> = { "250g": 0.25, "500g": 0.5, "1kg": 1 };
+
+function calculateLine(price: string | undefined, weight: string, quantity: number) {
+  const match = price?.replaceAll(",", "").match(/^(?:Extra )?\u20b9(\d+)(?:[ /](.+))?$/);
+  if (!match) return { unit: weight, amount: null };
+
+  const rate = Number(match[1]);
+  const unit = price?.startsWith("Extra ") ? "extra" : (match[2] ?? "kg");
+  if (unit === "kg") {
+    const kilos = kgByWeight[weight];
+    return { unit: weight, amount: kilos ? rate * kilos * quantity : null };
+  }
+  if (["piece", "each", "plate", "cup", "200g packet", "extra"].includes(unit)) {
+    return { unit, amount: rate * quantity };
+  }
+  return { unit: weight, amount: null };
+}
+
 const upiId = "Q132195282@ybl";
 const paymentTarget = `pay?pa=${encodeURIComponent(upiId)}&pn=PhonePeMerchant&cu=INR`;
 
@@ -101,6 +125,13 @@ export function CheckoutModal() {
     closeCheckout();
   };
 
+  const lines = items.map((item) => ({
+    item,
+    ...calculateLine(getProductPrice(item.name) ?? item.price, item.weight, item.quantity),
+  }));
+  const total = lines.reduce((sum, line) => sum + (line.amount ?? 0), 0);
+  const needsQuote = lines.some((line) => line.amount === null);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
@@ -138,14 +169,27 @@ export function CheckoutModal() {
         <div className="my-4 rounded-2xl bg-secondary/80 p-4 border border-border">
           <p className="text-xs font-semibold text-chocolate uppercase tracking-wider mb-2">Order Items:</p>
           <div className="max-h-28 overflow-y-auto divide-y divide-border/60 text-xs text-muted-foreground">
-            {items.map((item) => (
-              <div key={`${item.name}-${item.weight}`} className="py-1.5 flex justify-between">
+            {lines.map(({ item, unit, amount }) => (
+              <div key={`${item.name}-${item.weight}`} className="flex justify-between gap-3 py-1.5">
                 <span className="font-medium text-chocolate">
-                  {item.name} ({item.weight}) × {item.quantity}
+                  {item.name} ({unit}) &times; {item.quantity}
                 </span>
-                <span className="text-primary font-semibold">{item.price || getProductPrice(item.name) || "Price on request"}</span>
+                <span className="shrink-0 font-semibold tabular-nums text-primary">
+                  {amount === null ? "Price on request" : currency.format(amount)}
+                </span>
               </div>
             ))}
+          </div>
+          <div
+            className="-mx-2 mt-1 flex items-center justify-between gap-3 rounded-lg bg-[#f7e6c8] px-2 py-2 text-xs"
+            aria-live="polite"
+          >
+            <span className="font-semibold text-chocolate">
+              {needsQuote && total > 0 ? "Total (priced items only)" : "Total"}
+            </span>
+            <span className="shrink-0 font-bold tabular-nums text-primary">
+              {needsQuote && total === 0 ? "Price on request" : currency.format(total)}
+            </span>
           </div>
           <p className="mt-2 text-[11px] text-muted-foreground/80 italic">
             *Final pricing and delivery charges are confirmed directly by the store owner on WhatsApp.
