@@ -68,11 +68,9 @@ export function CheckoutModal() {
   const android = /Android/i.test(navigator.userAgent);
   const qrFallback = encodeURIComponent(new URL("/phonepe-qr.png", window.location.origin).href);
 
-  function paymentLink(phonePe: boolean) {
-    if (!android) return phonePe ? `phonepe://${paymentTarget}` : `upi://${paymentTarget}`;
-    const app = phonePe ? "package=com.phonepe.app;" : "";
-    return `intent://${paymentTarget}#Intent;scheme=upi;${app}S.browser_fallback_url=${qrFallback};end`;
-  }
+  const paymentLink = android
+    ? `intent://${paymentTarget}#Intent;scheme=upi;S.browser_fallback_url=${qrFallback};end`
+    : `upi://${paymentTarget}`;
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -309,10 +307,10 @@ export function CheckoutModal() {
             />
           </div>
 
-          <section className="rounded-2xl border border-violet-200 bg-white p-3.5">
+          <section className="rounded-2xl border border-blue-200 bg-blue-50/50 p-3.5">
             <h3 className="flex items-center gap-3 text-sm font-semibold text-chocolate">
-              <QrCode className="size-4 text-violet-800" />
-              Pay by PhonePe or UPI
+              <QrCode className="size-4 text-blue-700" />
+              Pay by UPI
             </h3>
             <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
               <button
@@ -348,16 +346,10 @@ export function CheckoutModal() {
                   Scan the QR with your UPI app. Share your receipt on WhatsApp for verification.
                 </p>
                 <a
-                  href={paymentLink(true)}
-                  className="rounded-full bg-[#5f259f] px-4 py-3 font-semibold text-white"
+                  href={paymentLink}
+                  className="rounded-full bg-[#5f259f] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#4b1c80] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5f259f]"
                 >
-                  Open PhonePe
-                </a>
-                <a
-                  href={paymentLink(false)}
-                  className="py-2 font-medium text-violet-800 underline"
-                >
-                  Open a UPI app
+                  Open UPI app
                 </a>
               </div>
             </div>
