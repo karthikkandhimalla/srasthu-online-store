@@ -28,7 +28,7 @@ export function WishlistDrawer() {
       name,
       category: "Specialties",
       image: img.hero,
-      weight: "500g",
+      weight: "1kg",
       ...(price ? { price } : {}),
     });
     toggleWish(name);

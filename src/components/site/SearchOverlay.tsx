@@ -51,7 +51,7 @@ export function SearchOverlay() {
       name,
       category,
       image: img.hero,
-      weight: "500g",
+      weight: "1kg",
       ...(price ? { price } : {}),
     });
     toast.success(`${name} added to cart`);
@@ -100,7 +100,7 @@ export function SearchOverlay() {
                 Popular Searches
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {["Ariselu", "Kaju Katli", "Bellam Gavvalu", "All Veg Pickles", "All Podis", "Sunnunda", "Gulab Jamun"].map((term) => (
+                {["Ariselu", "Kaju Katli", "Bellam Gavvalu", "Mamidi Kaya Pickle", "Karivepaku Karam", "Sunnunda", "Gulab Jamun"].map((term) => (
                   <button
                     key={term}
                     onClick={() => setQuery(term)}

@@ -1,3 +1,4 @@
+import { orderUnit, packPrice } from "@/lib/pricing";
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Trash2, Plus, Minus, ShoppingBag, MessageCircle } from "lucide-react";
@@ -5,7 +6,7 @@ import { useCart } from "@/lib/cart";
 import { getProductPrice } from "@/lib/menu";
 
 export function CartDrawer() {
-  const { items, count, isCartOpen, closeCart, updateQuantity, removeItem, clearCart, openCheckout } = useCart();
+  const { items, count, isCartOpen, closeCart, updateWeight, updateQuantity, removeItem, clearCart, openCheckout } = useCart();
 
   useEffect(() => {
     if (!isCartOpen) return;
@@ -73,51 +74,72 @@ export function CartDrawer() {
         ) : (
           <>
             <div className="flex-1 overflow-y-auto p-6 divide-y divide-border">
-              {items.map((item) => (
-                <div key={`${item.name}-${item.weight}`} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="size-20 shrink-0 rounded-2xl object-cover border border-border"
-                  />
-                  <div className="flex flex-1 flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-chocolate text-base leading-tight">{item.name}</h4>
-                        <button
-                          onClick={() => removeItem(item.name, item.weight)}
-                          aria-label={`Remove ${item.name}`}
-                          className="text-muted-foreground hover:text-destructive transition-colors p-1"
-                        >
-                          <Trash2 className="size-4" />
-                        </button>
+              {items.map((item) => {
+                const rate = getProductPrice(item.name) ?? item.price;
+                const unit = orderUnit(rate, item.weight);
+                return (
+                  <div key={`${item.name}-${item.weight}`} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="size-20 shrink-0 rounded-2xl object-cover border border-border"
+                    />
+                    <div className="flex flex-1 flex-col justify-between">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-semibold text-chocolate text-base leading-tight">{item.name}</h4>
+                          <button
+                            onClick={() => removeItem(item.name, item.weight)}
+                            aria-label={`Remove ${item.name}`}
+                            className="text-muted-foreground hover:text-destructive transition-colors p-1"
+                          >
+                            <Trash2 className="size-4" />
+                          </button>
+                        </div>
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                          {getProductPrice(item.name)?.endsWith("/kg") ? (
+                            <select
+                              aria-label={`Weight for ${item.name}`}
+                              value={item.weight}
+                              onChange={(event) => updateWeight(item.name, item.weight, event.target.value)}
+                              className="rounded-full border border-border bg-secondary px-3 py-1.5 font-medium text-chocolate"
+                            >
+                              {item.weight === "250g" && <option disabled value="250g">250 g</option>}
+                              <option value="1kg">1 kg</option>
+                              <option value="500g">500 g</option>
+                            </select>
+                          ) : (
+                            <span>{unit.endsWith("g") ? "Weight: " : "Unit: "}{unit}</span>
+                          )}
+                          <span className="font-semibold tabular-nums text-primary" aria-live="polite">
+                            {packPrice(rate, item.weight) || "Price on request"}
+                          </span>
+                        </div>
                       </div>
-                      <p className="text-xs font-medium text-primary mt-0.5">Weight: {item.weight}</p>
-                      <p className="text-xs text-muted-foreground">{item.price || getProductPrice(item.name) || "Price on request"}</p>
-                    </div>
 
-                    <div className="flex items-center justify-between mt-3">
-                      <div className="flex items-center rounded-full border border-border bg-secondary p-0.5">
-                        <button
-                          onClick={() => updateQuantity(item.name, item.weight, -1)}
-                          aria-label="Decrease quantity"
-                          className="flex size-7 items-center justify-center rounded-full hover:bg-card text-chocolate"
-                        >
-                          <Minus className="size-3.5" />
-                        </button>
-                        <span className="w-8 text-center text-xs font-bold text-chocolate">{item.quantity}</span>
-                        <button
-                          onClick={() => updateQuantity(item.name, item.weight, 1)}
-                          aria-label="Increase quantity"
-                          className="flex size-7 items-center justify-center rounded-full hover:bg-card text-chocolate"
-                        >
-                          <Plus className="size-3.5" />
-                        </button>
+                      <div className="flex items-center justify-between mt-3">
+                        <div className="flex items-center rounded-full border border-border bg-secondary p-0.5">
+                          <button
+                            onClick={() => updateQuantity(item.name, item.weight, -1)}
+                            aria-label="Decrease quantity"
+                            className="flex size-7 items-center justify-center rounded-full hover:bg-card text-chocolate"
+                          >
+                            <Minus className="size-3.5" />
+                          </button>
+                          <span className="w-8 text-center text-xs font-bold text-chocolate">{item.quantity}</span>
+                          <button
+                            onClick={() => updateQuantity(item.name, item.weight, 1)}
+                            aria-label="Increase quantity"
+                            className="flex size-7 items-center justify-center rounded-full hover:bg-card text-chocolate"
+                          >
+                            <Plus className="size-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Footer */}

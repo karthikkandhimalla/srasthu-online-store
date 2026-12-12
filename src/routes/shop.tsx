@@ -1,3 +1,4 @@
+import { orderUnit } from "@/lib/pricing";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle, Plus, Search } from "lucide-react";
@@ -35,10 +36,10 @@ function Shop() {
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
-      weight: "500g",
+      weight: orderUnit(price),
       ...(price ? { price } : {}),
     });
-    toast.success(`${itemName} (500g) added to cart`);
+    toast.success(`${itemName} (${orderUnit(price)}) added to cart`);
   };
 
   const handlePreview = (itemName: string, categoryName: string, categoryId: string) => {
@@ -47,7 +48,7 @@ function Shop() {
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
-      weight: "500g",
+      weight: orderUnit(price),
       quantity: 1,
       ...(price ? { price } : {}),
     });
@@ -143,7 +144,7 @@ function Shop() {
               <div>
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-chocolate">{c.name}</h2>
-                  <span className="text-xs font-medium text-muted-foreground">Standard packs: 250g, 500g, 1kg</span>
+                  <span className="text-xs font-medium text-muted-foreground">{c.items.some((item) => getProductPrice(item)?.endsWith("/kg")) && "Standard packs: 1kg, 500g"}</span>
                 </div>
 
                 <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">

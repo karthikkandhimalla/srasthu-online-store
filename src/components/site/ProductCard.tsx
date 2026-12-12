@@ -1,3 +1,4 @@
+import { packPrice } from "@/lib/pricing";
 import { useState } from "react";
 import { Heart, Plus, Check, Eye } from "lucide-react";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ export function ProductCard({
   price?: string;
 }) {
   const { addItem, wish, toggleWish, setPreviewProduct } = useCart();
-  const [selectedWeight, setSelectedWeight] = useState("500g");
+  const [selectedWeight, setSelectedWeight] = useState("1kg");
   const [isAdded, setIsAdded] = useState(false);
   const liked = wish.has(name);
   const displayPrice = price ?? getProductPrice(name);
@@ -92,7 +93,7 @@ export function ProductCard({
         {/* Price & Weight Selection */}
         <div className="mt-4 flex items-center justify-between gap-3 pt-3 border-t border-border/60">
           {displayPrice ? (
-            <span className="text-sm font-bold text-primary">{displayPrice}</span>
+            <span className="text-sm font-bold text-primary">{packPrice(displayPrice, selectedWeight)}</span>
           ) : (
             <span className="text-xs font-semibold text-primary uppercase tracking-wider">Price on request</span>
           )}
@@ -102,9 +103,8 @@ export function ProductCard({
             onChange={(e) => setSelectedWeight(e.target.value)}
             className="rounded-full border border-input bg-secondary px-3 py-1.5 text-xs font-semibold text-chocolate focus:border-primary focus:outline-none transition-colors cursor-pointer"
           >
-            <option value="250g">250g</option>
-            <option value="500g">500g</option>
             <option value="1kg">1 kg</option>
+            <option value="500g">500g</option>
           </select>
         </div>
 

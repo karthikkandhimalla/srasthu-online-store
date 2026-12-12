@@ -73,6 +73,23 @@ describe("E-commerce and Navbar functionality", () => {
     expect(screen.getByRole("dialog", { name: /Checkout and Delivery Details/i })).toBeInTheDocument();
   });
 
+  it("reprices cart packs and combines matching weights before checkout", () => {
+    const product = { name: "Kalakand", category: "Sweets", image: "/test.jpg" };
+    localStorage.setItem("srasthu_cart_items", JSON.stringify([
+      { ...product, weight: "1kg", quantity: 2 },
+      { ...product, weight: "500g", quantity: 1 },
+    ]));
+    render(<CartProvider><TestHarness /></CartProvider>);
+    fireEvent.click(screen.getByText("Open Cart"));
+    fireEvent.change(screen.getByDisplayValue("1 kg"), { target: { value: "500g" } });
+    expect(screen.getByText("\u20b9260/500g")).toBeInTheDocument();
+    const selector = screen.getByRole("combobox", { name: "Weight for Kalakand" });
+    fireEvent.change(selector, { target: { value: "1kg" } });
+    expect(screen.getByText("\u20b9520/kg")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Proceed to Checkout/i }));
+    expect(screen.getAllByText("\u20b91,560")).toHaveLength(2);
+  });
+
   it("opens search overlay and filters menu items", () => {
     render(
       <CartProvider>

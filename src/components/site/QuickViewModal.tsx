@@ -1,3 +1,4 @@
+import { orderUnit, packPrice } from "@/lib/pricing";
 import { useState, useEffect } from "react";
 import { X, Plus, Minus, Heart, ShoppingBag, MessageCircle } from "lucide-react";
 import { useCart, type CartItem } from "@/lib/cart";
@@ -6,18 +7,19 @@ import { contact } from "@/lib/menu";
 
 export function QuickViewModal() {
   const { previewProduct, setPreviewProduct, addItem, wish, toggleWish, openCart } = useCart();
-  const [selectedWeight, setSelectedWeight] = useState("500g");
+  const [selectedWeight, setSelectedWeight] = useState("1kg");
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     if (previewProduct) {
-      setSelectedWeight(previewProduct.weight || "500g");
+      setSelectedWeight(previewProduct.weight === "500g" ? "500g" : "1kg");
       setQuantity(1);
     }
   }, [previewProduct]);
 
   if (!previewProduct) return null;
 
+  const unit = orderUnit(previewProduct.price, selectedWeight);
   const isLiked = wish.has(previewProduct.name);
 
   const handleAddToCart = () => {
@@ -26,19 +28,19 @@ export function QuickViewModal() {
         name: previewProduct.name,
         category: previewProduct.category,
         image: previewProduct.image,
-        weight: selectedWeight,
+        weight: unit,
         ...(previewProduct.price ? { price: previewProduct.price } : {}),
       },
       quantity
     );
-    toast.success(`${previewProduct.name} (${selectedWeight}) added to cart`);
+    toast.success(`${previewProduct.name} (${unit}) added to cart`);
     setPreviewProduct(null);
     openCart();
   };
 
   const handleWhatsAppInquiry = () => {
     const text = encodeURIComponent(
-      `Namaste Sri Rasthu, I am inquiring about: ${previewProduct.name} (${selectedWeight}) x ${quantity}. Please share availability and details.`
+      `Namaste Sri Rasthu, I am inquiring about: ${previewProduct.name} (${unit}) x ${quantity}. Please share availability and details.`
     );
     window.open(`https://wa.me/${contact.whatsapp}?text=${text}`, "_blank");
   };
@@ -84,34 +86,36 @@ export function QuickViewModal() {
               {previewProduct.name}
             </h3>
             <p className="mt-1 text-sm font-semibold text-primary">
-              {previewProduct.price || "Price on request"}
+              {packPrice(previewProduct.price, selectedWeight) || "Price on request"}
             </p>
             <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
               Handcrafted in traditional copper vessels using authentic Warangal recipes, pure ghee, and natural ingredients.
             </p>
 
             {/* Weight selector */}
-            <div className="mt-4">
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Select Packing Size
-              </label>
-              <div className="mt-1.5 flex gap-2">
-                {["250g", "500g", "1kg"].map((wt) => (
-                  <button
-                    key={wt}
-                    type="button"
-                    onClick={() => setSelectedWeight(wt)}
-                    className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                      selectedWeight === wt
-                        ? "bg-primary text-primary-foreground shadow-xs"
-                        : "border border-border bg-secondary text-chocolate hover:border-primary"
-                    }`}
-                  >
-                    {wt}
-                  </button>
-                ))}
+            {unit === selectedWeight && (
+              <div className="mt-4">
+                <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Select Packing Size
+                </label>
+                <div className="mt-1.5 flex gap-2">
+                  {["1kg", "500g"].map((wt) => (
+                    <button
+                      key={wt}
+                      type="button"
+                      onClick={() => setSelectedWeight(wt)}
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
+                        selectedWeight === wt
+                          ? "bg-primary text-primary-foreground shadow-xs"
+                          : "border border-border bg-secondary text-chocolate hover:border-primary"
+                      }`}
+                    >
+                      {wt}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Quantity stepper */}
             <div className="mt-4 flex items-center gap-4">

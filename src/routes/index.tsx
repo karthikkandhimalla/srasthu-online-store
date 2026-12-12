@@ -24,8 +24,8 @@ const bestsellers = [
   { name: "Kaju Katli", desc: "Classic cashew fudge diamonds", image: img.kaju, category: "Sweets" },
   { name: "Bellam Gavvalu", desc: "Jaggery-glazed crunchy shells", image: img.gavvalu, category: "Home Food" },
   { name: "Boondhi", desc: "Crisp, spiced savoury pearls", image: img.boondi, category: "Namkeen" },
-  { name: "All Podis", desc: "Traditional homemade spice powders", image: img.karivepaku, category: "Podi" },
-  { name: "All Veg Pickles", desc: "Authentic homemade Andhra veg pickles", image: img.mamidi, category: "Pickles" },
+  { name: "Karivepaku Karam", desc: "Homemade curry leaf spice powder", image: img.karivepaku, category: "Podi" },
+  { name: "Mamidi Kaya Pickle", desc: "Traditional Andhra mango pickle", image: img.mamidi, category: "Pickles" },
 ];
 
 // Sample testimonials for demonstration until verified customer submissions are curated

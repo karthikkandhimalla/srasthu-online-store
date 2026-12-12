@@ -48,8 +48,8 @@ describe("Updated product catalogue and pricing", () => {
     expect(byId["sweets"]?.items).toHaveLength(25);
     expect(byId["home-food"]?.items).toHaveLength(21);
     expect(byId["namkeen"]?.items).toHaveLength(14);
-    expect(byId["pickles"]?.items).toHaveLength(8);
-    expect(byId["podi"]?.items).toHaveLength(1);
+    expect(byId["pickles"]?.items).toHaveLength(19);
+    expect(byId["podi"]?.items).toHaveLength(13);
     expect(byId["bengali"]?.items).toHaveLength(11);
     expect(byId["premium"]?.items).toHaveLength(15);
     expect(byId["bulk"]?.items).toHaveLength(4);
@@ -60,24 +60,24 @@ describe("Updated product catalogue and pricing", () => {
   });
 
   it("exposes approved prices and removes unlisted products", () => {
-    expect(getProductPrice("Kalakand")).toBe("₹520");
-    expect(getProductPrice("Kaju Chocolate Ball")).toBe("₹1,200");
+    expect(getProductPrice("Kalakand")).toBe("₹520/kg");
+    expect(getProductPrice("Kaju Chocolate Ball")).toBe("₹1,200/kg");
     expect(getProductPrice("Gulab Jamun")).toBe("₹480/kg");
     expect(getProductPrice("Kala Jamun")).toBe("₹480/kg");
-    expect(getProductPrice("Jamun Sandwich")).toBe("₹600");
-    expect(getProductPrice("All Veg Pickles")).toBe("₹600/kg");
-    expect(getProductPrice("All Podis")).toBe("₹700/kg");
+    expect(getProductPrice("Jamun Sandwich")).toBe("₹600/kg");
+    expect(getProductPrice("Mamidi Kaya Pickle")).toBe("₹600/kg");
+    expect(getProductPrice("Karivepaku Karam")).toBe("₹700/kg");
     expect(getProductPrice("Pomegranate Blueberry")).toBe("₹80/piece");
     expect(getProductPrice("Coconut Junnu in Coconut Shell")).toBe("₹100/piece");
-    expect(getProductPrice("Ariselu")).toBe("₹360");
+    expect(getProductPrice("Ariselu")).toBe("₹360/kg");
     expect(getProductPrice("Rose Cakes / Cookies")).toBe("₹90/200g packet");
-    expect(getProductPrice("Minapa Pappu Murukulu")).toBe("₹360");
-    expect(getProductPrice("Carrot Murukulu")).toBe("₹360");
-    expect(getProductPrice("Palli Garelu (Karappodi)")).toBe("₹360");
-    expect(getProductPrice("Palli Garelu (Pachi Mirchi Karam)")).toBe("₹360");
-    expect(getProductPrice("Beetroot Garelu")).toBe("₹360");
-    expect(getProductPrice("Garijelu (Kobbari Chakkara)")).toBe("₹400");
-    expect(getProductPrice("Garijelu (Nuvvula Bellam)")).toBe("₹400");
+    expect(getProductPrice("Minapa Pappu Murukulu")).toBe("₹360/kg");
+    expect(getProductPrice("Carrot Murukulu")).toBe("₹360/kg");
+    expect(getProductPrice("Palli Garelu (Karappodi)")).toBe("₹360/kg");
+    expect(getProductPrice("Palli Garelu (Pachi Mirchi Karam)")).toBe("₹360/kg");
+    expect(getProductPrice("Beetroot Garelu")).toBe("₹360/kg");
+    expect(getProductPrice("Garijelu (Kobbari Chakkara)")).toBe("₹400/kg");
+    expect(getProductPrice("Garijelu (Nuvvula Bellam)")).toBe("₹400/kg");
 
     const allNames = categories.flatMap((c) => c.items);
     for (const removed of [
@@ -85,8 +85,8 @@ describe("Updated product catalogue and pricing", () => {
       "Angoor Malai",
       "Pomegranate Blush",
       "Mango Junnu",
-      "Mamidi Kaya Pickle",
-      "Karivepaku Karam",
+      "All Veg Pickles",
+      "All Podis",
     ]) {
       expect(allNames).not.toContain(removed);
     }
@@ -119,7 +119,7 @@ describe("Updated product catalogue and pricing", () => {
 
     expect(windowOpenSpy).toHaveBeenCalledTimes(1);
     const url = decodeURIComponent(windowOpenSpy.mock.calls[0]?.[0] as string);
-    expect(url).toContain("Gulab Jamun [500g] × 1 (₹480/kg)");
+    expect(url).toContain("Gulab Jamun [500g] × 1 (₹240/500g)");
 
     windowOpenSpy.mockRestore();
   });

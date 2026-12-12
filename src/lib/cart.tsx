@@ -1,3 +1,4 @@
+import { orderUnit, packPrice } from "@/lib/pricing";
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import { contact, getProductPrice } from "@/lib/menu";
 
@@ -25,6 +26,7 @@ type Ctx = {
   add: () => void;
   addItem: (item: Omit<CartItem, "quantity">, qty?: number) => void;
   removeItem: (name: string, weight: string) => void;
+  updateWeight: (name: string, weight: string, nextWeight: string) => void;
   updateQuantity: (name: string, weight: string, delta: number) => void;
   clearCart: () => void;
   isCartOpen: boolean;
@@ -96,7 +98,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.reduce((total, i) => total + i.quantity, 0);
 
   const addItem = (item: Omit<CartItem, "quantity">, qty = 1) => {
-    const resolvedPrice = item.price ?? getProductPrice(item.name);
+    const resolvedPrice = getProductPrice(item.name) ?? item.price;
+    item = { ...item, weight: orderUnit(resolvedPrice, item.weight) };
     setItems((prev) => {
       const idx = prev.findIndex((i) => i.name === item.name && i.weight === item.weight);
       if (idx > -1) {
@@ -121,12 +124,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
       name: "Traditional Sweet Assortment",
       category: "Sweets",
       image: "/favicon.png",
-      weight: "500g",
+      weight: "1kg",
     });
   };
 
   const removeItem = (name: string, weight: string) => {
     setItems((prev) => prev.filter((i) => !(i.name === name && i.weight === weight)));
+  };
+
+  const updateWeight = (name: string, weight: string, nextWeight: string) => {
+    if (weight === nextWeight || !["1kg", "500g"].includes(nextWeight)) return;
+    setItems((prev) => {
+      const source = prev.find((item) => item.name === name && item.weight === weight);
+      if (!source || !getProductPrice(name)?.endsWith("/kg")) return prev;
+
+      const target = prev.find((item) => item.name === name && item.weight === nextWeight);
+      if (!target) {
+        return prev.map((item) => item === source ? { ...item, weight: nextWeight } : item);
+      }
+      return prev
+        .filter((item) => item !== source)
+        .map((item) =>
+          item === target ? { ...item, quantity: item.quantity + source.quantity } : item
+        );
+    });
   };
 
   const updateQuantity = (name: string, weight: string, delta: number) => {
@@ -166,9 +187,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const orderItems = items
       .map((item, idx) => {
-        const resolvedPrice = item.price || getProductPrice(item.name);
+        const rate = getProductPrice(item.name) ?? item.price;
+        const resolvedPrice = packPrice(rate, item.weight);
         const priceLabel = resolvedPrice ? ` (${resolvedPrice})` : " (Price on request)";
-        return `${idx + 1}. ${item.name} [${item.weight}] × ${item.quantity}${priceLabel}`;
+        return `${idx + 1}. ${item.name} [${orderUnit(rate, item.weight)}] × ${item.quantity}${priceLabel}`;
       })
       .join("\n");
 
@@ -192,6 +214,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         addItem,
         removeItem,
         updateQuantity,
+        updateWeight,
         clearCart,
         isCartOpen,
         openCart: () => setIsCartOpen(true),

@@ -4,29 +4,7 @@ import { useCart, type CustomerInfo } from "@/lib/cart";
 import { getProductPrice } from "@/lib/menu";
 import { toast } from "sonner";
 
-const currency = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  minimumFractionDigits: 0,
-});
-
-const kgByWeight: Record<string, number> = { "250g": 0.25, "500g": 0.5, "1kg": 1 };
-
-function calculateLine(price: string | undefined, weight: string, quantity: number) {
-  const match = price?.replaceAll(",", "").match(/^(?:Extra )?\u20b9(\d+)(?:[ /](.+))?$/);
-  if (!match) return { unit: weight, amount: null };
-
-  const rate = Number(match[1]);
-  const unit = price?.startsWith("Extra ") ? "extra" : (match[2] ?? "kg");
-  if (unit === "kg") {
-    const kilos = kgByWeight[weight];
-    return { unit: weight, amount: kilos ? rate * kilos * quantity : null };
-  }
-  if (["piece", "each", "plate", "cup", "200g packet", "extra"].includes(unit)) {
-    return { unit, amount: rate * quantity };
-  }
-  return { unit: weight, amount: null };
-}
+import { calculateLine, currency } from "@/lib/pricing";
 
 const upiId = "Q132195282@ybl";
 const paymentTarget = `pay?pa=${encodeURIComponent(upiId)}&pn=PhonePeMerchant&cu=INR`;
