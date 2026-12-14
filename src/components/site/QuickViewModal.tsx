@@ -1,4 +1,4 @@
-import { orderUnit, packPrice } from "@/lib/pricing";
+import { orderUnit, packPrice, packWeights } from "@/lib/pricing";
 import { useState, useEffect } from "react";
 import { X, Plus, Minus, Heart, ShoppingBag, MessageCircle } from "lucide-react";
 import { useCart, type CartItem } from "@/lib/cart";
@@ -12,7 +12,7 @@ export function QuickViewModal() {
 
   useEffect(() => {
     if (previewProduct) {
-      setSelectedWeight(previewProduct.weight === "500g" ? "500g" : "1kg");
+      setSelectedWeight(packWeights.includes(previewProduct.weight) ? previewProduct.weight : "1kg");
       setQuantity(1);
     }
   }, [previewProduct]);
@@ -99,7 +99,7 @@ export function QuickViewModal() {
                   Select Packing Size
                 </label>
                 <div className="mt-1.5 flex gap-2">
-                  {["1kg", "500g"].map((wt) => (
+                  {packWeights.map((wt) => (
                     <button
                       key={wt}
                       type="button"

@@ -144,7 +144,7 @@ function Shop() {
               <div>
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-chocolate">{c.name}</h2>
-                  <span className="text-xs font-medium text-muted-foreground">{c.items.some((item) => getProductPrice(item)?.endsWith("/kg")) && "Standard packs: 1kg, 500g"}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{c.items.some((item) => getProductPrice(item)?.endsWith("/kg")) && "Standard packs: 1 kg, 500 g, 250 g"}</span>
                 </div>
 
                 <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">

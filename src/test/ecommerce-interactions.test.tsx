@@ -88,6 +88,8 @@ describe("E-commerce and Navbar functionality", () => {
     expect(screen.getByText("\u20b9520/kg")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Proceed to Checkout/i }));
     expect(screen.getAllByText("\u20b91,560")).toHaveLength(2);
+    fireEvent.change(screen.getByDisplayValue("1 kg"), { target: { value: "250g" } });
+    expect(screen.getAllByText("\u20b9390")).toHaveLength(2);
   });
 
   it("opens search overlay and filters menu items", () => {

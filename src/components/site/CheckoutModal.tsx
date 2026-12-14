@@ -1,3 +1,4 @@
+import { WeightSelect } from "./WeightSelect";
 import { useState, useEffect, useRef } from "react";
 import { X, MessageCircle, AlertCircle, QrCode, ShieldCheck, MapPin, User, Phone } from "lucide-react";
 import { useCart, type CustomerInfo } from "@/lib/cart";
@@ -19,7 +20,7 @@ type FormErrors = {
 
 export function CheckoutModal() {
   const qrDialog = useRef<HTMLDialogElement>(null);
-  const { isCheckoutOpen, closeCheckout, items, count, generateOrderWhatsAppUrl } = useCart();
+  const { isCheckoutOpen, closeCheckout, items, count, updateWeight, generateOrderWhatsAppUrl } = useCart();
 
   const [formData, setFormData] = useState<CustomerInfo>({
     name: "",
@@ -148,7 +149,17 @@ export function CheckoutModal() {
             {lines.map(({ item, unit, amount }) => (
               <div key={`${item.name}-${item.weight}`} className="flex justify-between gap-3 py-1.5">
                 <span className="font-medium text-chocolate">
-                  {item.name} ({unit}) &times; {item.quantity}
+                  {item.name}{" "}
+                  {getProductPrice(item.name)?.endsWith("/kg") ? (
+                    <WeightSelect
+                      name={item.name}
+                      weight={item.weight}
+                      onChange={(weight) => updateWeight(item.name, item.weight, weight)}
+                    />
+                  ) : (
+                    <span>({unit})</span>
+                  )}{" "}
+                  &times; {item.quantity}
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums text-primary">
                   {amount === null ? "Price on request" : currency.format(amount)}

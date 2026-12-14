@@ -4,7 +4,8 @@ export const currency = new Intl.NumberFormat("en-IN", {
   minimumFractionDigits: 0,
 });
 
-const kgByWeight: Record<string, number> = { "250g": 0.25, "500g": 0.5, "1kg": 1 };
+const kgByWeight: Record<string, number> = { "1kg": 1, "500g": 0.5, "250g": 0.25 };
+export const packWeights = Object.keys(kgByWeight);
 
 export function calculateLine(price: string | undefined, weight: string, quantity: number) {
   const match = price?.replaceAll(",", "").match(/^(?:Extra )?\u20b9(\d+)(?:[ /](.+))?$/);
@@ -16,7 +17,7 @@ export function calculateLine(price: string | undefined, weight: string, quantit
     const kilos = kgByWeight[weight];
     return { unit: weight, amount: kilos ? rate * kilos * quantity : null };
   }
-  if (["piece", "each", "plate", "cup", "200g packet", "extra"].includes(unit)) {
+  if (["box", "piece", "each", "plate", "cup", "litre", "200g packet", "extra"].includes(unit)) {
     return { unit, amount: rate * quantity };
   }
   return { unit: weight, amount: null };

@@ -45,14 +45,14 @@ describe("Updated product catalogue and pricing", () => {
   it("matches expected category counts and keeps Home Food & Live Counter intact", () => {
     const byId = Object.fromEntries(categories.map((c) => [c.id, c]));
 
-    expect(byId["sweets"]?.items).toHaveLength(25);
+    expect(byId["sweets"]?.items).toHaveLength(26);
     expect(byId["home-food"]?.items).toHaveLength(21);
-    expect(byId["namkeen"]?.items).toHaveLength(14);
+    expect(byId["namkeen"]?.items).toHaveLength(16);
     expect(byId["pickles"]?.items).toHaveLength(19);
     expect(byId["podi"]?.items).toHaveLength(13);
-    expect(byId["bengali"]?.items).toHaveLength(11);
+    expect(byId["bengali"]?.items).toHaveLength(10);
     expect(byId["premium"]?.items).toHaveLength(15);
-    expect(byId["bulk"]?.items).toHaveLength(4);
+    expect(byId["bulk"]?.items).toHaveLength(9);
     expect(liveCounter).toHaveLength(5);
 
     const allNames = categories.flatMap((c) => c.items);
@@ -67,11 +67,11 @@ describe("Updated product catalogue and pricing", () => {
     expect(getProductPrice("Jamun Sandwich")).toBe("₹600/kg");
     expect(getProductPrice("Mamidi Kaya Pickle")).toBe("₹600/kg");
     expect(getProductPrice("Karivepaku Karam")).toBe("₹700/kg");
-    expect(getProductPrice("Pomegranate Blueberry")).toBe("₹80/piece");
+    expect(getProductPrice("Pomegranate Blush")).toBe("₹80/piece");
     expect(getProductPrice("Coconut Junnu in Coconut Shell")).toBe("₹100/piece");
     expect(getProductPrice("Ariselu")).toBe("₹360/kg");
     expect(getProductPrice("Rose Cakes / Cookies")).toBe("₹90/200g packet");
-    expect(getProductPrice("Minapa Pappu Murukulu")).toBe("₹360/kg");
+    expect(getProductPrice("Minapappu Murukulu")).toBe("₹360/kg");
     expect(getProductPrice("Carrot Murukulu")).toBe("₹360/kg");
     expect(getProductPrice("Palli Garelu (Karappodi)")).toBe("₹360/kg");
     expect(getProductPrice("Palli Garelu (Pachi Mirchi Karam)")).toBe("₹360/kg");
@@ -83,8 +83,8 @@ describe("Updated product catalogue and pricing", () => {
     for (const removed of [
       "Nuts Kara",
       "Angoor Malai",
-      "Pomegranate Blush",
-      "Mango Junnu",
+      "Pomegranate Blueberry",
+      "Flavoured Junnu",
       "All Veg Pickles",
       "All Podis",
     ]) {

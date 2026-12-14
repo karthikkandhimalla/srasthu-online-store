@@ -1,3 +1,4 @@
+import { WeightSelect } from "./WeightSelect";
 import { orderUnit, packPrice } from "@/lib/pricing";
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
@@ -98,16 +99,11 @@ export function CartDrawer() {
                         </div>
                         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                           {getProductPrice(item.name)?.endsWith("/kg") ? (
-                            <select
-                              aria-label={`Weight for ${item.name}`}
-                              value={item.weight}
-                              onChange={(event) => updateWeight(item.name, item.weight, event.target.value)}
-                              className="rounded-full border border-border bg-secondary px-3 py-1.5 font-medium text-chocolate"
-                            >
-                              {item.weight === "250g" && <option disabled value="250g">250 g</option>}
-                              <option value="1kg">1 kg</option>
-                              <option value="500g">500 g</option>
-                            </select>
+                            <WeightSelect
+                              name={item.name}
+                              weight={item.weight}
+                              onChange={(weight) => updateWeight(item.name, item.weight, weight)}
+                            />
                           ) : (
                             <span>{unit.endsWith("g") ? "Weight: " : "Unit: "}{unit}</span>
                           )}

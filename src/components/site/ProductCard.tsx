@@ -1,3 +1,4 @@
+import { WeightSelect } from "./WeightSelect";
 import { packPrice } from "@/lib/pricing";
 import { useState } from "react";
 import { Heart, Plus, Check, Eye } from "lucide-react";
@@ -97,15 +98,7 @@ export function ProductCard({
           ) : (
             <span className="text-xs font-semibold text-primary uppercase tracking-wider">Price on request</span>
           )}
-          <select
-            aria-label={`Weight for ${name}`}
-            value={selectedWeight}
-            onChange={(e) => setSelectedWeight(e.target.value)}
-            className="rounded-full border border-input bg-secondary px-3 py-1.5 text-xs font-semibold text-chocolate focus:border-primary focus:outline-none transition-colors cursor-pointer"
-          >
-            <option value="1kg">1 kg</option>
-            <option value="500g">500g</option>
-          </select>
+          <WeightSelect name={name} weight={selectedWeight} onChange={setSelectedWeight} />
         </div>
 
         {/* Add to Cart button */}

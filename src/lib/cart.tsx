@@ -1,6 +1,6 @@
-import { orderUnit, packPrice } from "@/lib/pricing";
+import { orderUnit, packPrice, packWeights } from "@/lib/pricing";
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import { contact, getProductPrice } from "@/lib/menu";
+import { contact, currentProductName, getProductPrice } from "@/lib/menu";
 
 export type CartItem = {
   name: string;
@@ -58,7 +58,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return [];
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const restored: CartItem[] = [];
+      for (const item of JSON.parse(saved) as CartItem[]) {
+        const name = currentProductName(item.name);
+        const rate = getProductPrice(name) ?? item.price;
+        const weight = orderUnit(rate, item.weight);
+        const existing = restored.find((line) => line.name === name && line.weight === weight);
+        if (existing) {
+          existing.quantity += item.quantity;
+        } else {
+          restored.push({ ...item, name, weight, ...(rate ? { price: rate } : {}) });
+        }
+      }
+      return restored;
     } catch {
       return [];
     }
@@ -68,7 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return new Set();
     try {
       const saved = localStorage.getItem(WISH_STORAGE_KEY);
-      return saved ? new Set(JSON.parse(saved)) : new Set();
+      return saved ? new Set<string>(JSON.parse(saved).map(currentProductName)) : new Set();
     } catch {
       return new Set();
     }
@@ -133,7 +146,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const updateWeight = (name: string, weight: string, nextWeight: string) => {
-    if (weight === nextWeight || !["1kg", "500g"].includes(nextWeight)) return;
+    if (weight === nextWeight || !packWeights.includes(nextWeight)) return;
     setItems((prev) => {
       const source = prev.find((item) => item.name === name && item.weight === weight);
       if (!source || !getProductPrice(name)?.endsWith("/kg")) return prev;

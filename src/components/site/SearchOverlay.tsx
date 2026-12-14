@@ -80,7 +80,7 @@ export function SearchOverlay() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ariselu, kaju katli, pickles, podi..."
+            placeholder="Search ariselu, kaju kathli, pickles, podi..."
             className="flex-1 bg-transparent text-lg font-medium text-chocolate outline-none placeholder:text-muted-foreground"
           />
           <button
@@ -100,7 +100,7 @@ export function SearchOverlay() {
                 Popular Searches
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {["Ariselu", "Kaju Katli", "Bellam Gavvalu", "Mamidi Kaya Pickle", "Karivepaku Karam", "Sunnunda", "Gulab Jamun"].map((term) => (
+                {["Ariselu", "Kaju Kathli", "Bellam Gavvalu", "Mamidi Kaya Pickle", "Karivepaku Karam", "Sununda", "Gulab Jamun"].map((term) => (
                   <button
                     key={term}
                     onClick={() => setQuery(term)}
