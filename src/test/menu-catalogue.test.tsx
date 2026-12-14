@@ -47,7 +47,8 @@ describe("Updated product catalogue and pricing", () => {
 
     expect(byId["sweets"]?.items).toHaveLength(26);
     expect(byId["home-food"]?.items).toHaveLength(21);
-    expect(byId["namkeen"]?.items).toHaveLength(16);
+    expect(byId["namkeen"]?.items).toHaveLength(15);
+    expect(byId["namkeen"]?.items).toContain("Roasted Makhana Dry Fruit Kaara");
     expect(byId["pickles"]?.items).toHaveLength(19);
     expect(byId["podi"]?.items).toHaveLength(13);
     expect(byId["bengali"]?.items).toHaveLength(10);

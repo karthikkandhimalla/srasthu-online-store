@@ -88,8 +88,7 @@ export const categories: Category[] = [
       "Kaju Kara / Masala Kaju",
       "Special Dalmoot",
       "Makka Atukulu Chudwa",
-      "Roasted Makhana",
-      "Dry Fruits Kaara",
+      "Roasted Makhana Dry Fruit Kaara",
       "Aloo Chips",
       "Barik Sev",
       "Gati Papad",
@@ -266,8 +265,7 @@ export const productPrices: Record<string, string> = {
   "Kaju Kara / Masala Kaju": "₹1,400/kg",
   "Special Dalmoot": "₹360/kg",
   "Makka Atukulu Chudwa": "₹360/kg",
-  "Roasted Makhana": "₹360/kg",
-  "Dry Fruits Kaara": "₹360/kg",
+  "Roasted Makhana Dry Fruit Kaara": "₹360/kg",
   "Aloo Chips": "₹500/kg",
   "Barik Sev": "₹360/kg",
   "Gati Papad": "₹360/kg",
@@ -372,6 +370,8 @@ export const contact = {
 };
     
 const previousNames = new Map<string, string>([
+  ["Roasted Makhana", "Roasted Makhana Dry Fruit Kaara"],
+  ["Dry Fruits Kaara", "Roasted Makhana Dry Fruit Kaara"],
   ["Berry Blossom", "Berry Bloom"],
   ["Black Current Junnu", "Black Currant Junnu"],
   ["Ameer Kalakand", "Ajmeer Kalakand"],
