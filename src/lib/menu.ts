@@ -181,7 +181,7 @@ export const categories: Category[] = [
       "Hazel Bliss",
       "Litchi Chum Chum",
       "Golden Malt",
-      "Berry Blossom",
+      "Berry Bloom",
       "Chikku Tikiya",
     ],
   },
@@ -195,7 +195,7 @@ export const categories: Category[] = [
       "Junnu",
       "Mango Junnu",
       "Butterscotch Junnu",
-      "Black Current Junnu",
+      "Black Currant Junnu",
       "Strawberry Junnu",
       "Blueberry Junnu",
       "Banana Junnu",
@@ -337,14 +337,14 @@ export const productPrices: Record<string, string> = {
   "Hazel Bliss": "₹60/piece",
   "Litchi Chum Chum": "₹80/piece",
   "Golden Malt": "₹60/piece",
-  "Berry Blossom": "₹80/piece",
+  "Berry Bloom": "₹80/piece",
   "Chikku Tikiya": "₹80/piece",
 
   // Bulk Order Menu
   "Junnu": "₹500/litre",
   "Mango Junnu": "₹600/litre",
   "Butterscotch Junnu": "₹600/litre",
-  "Black Current Junnu": "₹600/litre",
+  "Black Currant Junnu": "₹600/litre",
   "Strawberry Junnu": "₹600/litre",
   "Blueberry Junnu": "₹600/litre",
   "Banana Junnu": "₹600/litre",
@@ -372,7 +372,8 @@ export const contact = {
 };
     
 const previousNames = new Map<string, string>([
-  ["Black Currant Junnu", "Black Current Junnu"],
+  ["Berry Blossom", "Berry Bloom"],
+  ["Black Current Junnu", "Black Currant Junnu"],
   ["Ameer Kalakand", "Ajmeer Kalakand"],
   ["Kova Peda", "Cova Peda"],
   ["Mothichoor Laddu", "Mothichur Laddu"],
