@@ -1,8 +1,9 @@
-import { orderUnit } from "@/lib/pricing";
+import { calculateLine, currency, orderUnit } from "@/lib/pricing";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle, Plus, Search } from "lucide-react";
-import { categories, contact, getProductPrice, liveCounter } from "@/lib/menu";
+import { WeightSelect } from "@/components/site/WeightSelect";
+import { type Category, categories, contact, getProductPrice, liveCounter } from "@/lib/menu";
 import { categoryImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
@@ -25,6 +26,8 @@ function Shop() {
   const { addItem, setPreviewProduct } = useCart();
   const [filterQuery, setFilterQuery] = useState("");
 
+  const [weights, setWeights] = useState<Record<string, string>>({});
+
   const regular = categories.filter((c) => !c.bulkOnly);
   const bulk = categories.filter((c) => c.bulkOnly);
 
@@ -36,10 +39,10 @@ function Shop() {
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
-      weight: orderUnit(price),
+      weight: orderUnit(price, weights[itemName]),
       ...(price ? { price } : {}),
     });
-    toast.success(`${itemName} (${orderUnit(price)}) added to cart`);
+    toast.success(`${itemName} (${orderUnit(price, weights[itemName])}) added to cart`);
   };
 
   const handlePreview = (itemName: string, categoryName: string, categoryId: string) => {
@@ -48,11 +51,57 @@ function Shop() {
       name: itemName,
       category: categoryName,
       image: categoryImage[categoryId as keyof typeof categoryImage] || "/favicon.png",
-      weight: orderUnit(price),
+      weight: orderUnit(price, weights[itemName]),
       quantity: 1,
       ...(price ? { price } : {}),
     });
   };
+
+  function renderMenuItem(name: string, category: Category) {
+    const rate = getProductPrice(name);
+    const weighted = rate?.endsWith("/kg");
+    const weight = weights[name] ?? "1kg";
+    const { amount } = calculateLine(rate, weight, 1);
+    const price = weighted && amount !== null ? currency.format(amount) : rate;
+
+    return (
+      <li
+        key={name}
+        className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 transition-colors hover:border-primary/60"
+      >
+        <button
+          type="button"
+          onClick={() => handlePreview(name, category.name, category.id)}
+          className="min-w-0 flex-[1_0_7rem] cursor-pointer text-left text-sm font-semibold leading-snug text-chocolate hover:text-primary"
+        >
+          {name}
+        </button>
+        <div className="ml-auto flex items-center gap-2">
+          {weighted && (
+            <WeightSelect
+              name={name}
+              weight={weight}
+              onChange={(value) => setWeights((prev) => ({ ...prev, [name]: value }))}
+            />
+          )}
+          <span
+            aria-live="polite"
+            className="border-l border-border pl-2 text-sm font-bold tabular-nums text-primary"
+          >
+            {price}
+          </span>
+          <button
+            type="button"
+            onClick={() => handleQuickAdd(name, category.name, category.id, rate)}
+            aria-label={category.bulkOnly ? `Order ${name}` : `Add ${name} to cart`}
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            <Plus className="size-4" />
+          </button>
+        </div>
+      </li>
+    );
+  }
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 md:py-16">
@@ -147,33 +196,8 @@ function Shop() {
                   <span className="text-xs font-medium text-muted-foreground">{c.items.some((item) => getProductPrice(item)?.endsWith("/kg")) && "Standard packs: 1 kg, 500 g, 250 g"}</span>
                 </div>
 
-                <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredItems.map((itemName) => {
-                    const price = getProductPrice(itemName);
-                    return (
-                      <li
-                        key={itemName}
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 sm:p-3.5 transition-all duration-200 hover:border-primary hover:shadow-xs"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => handlePreview(itemName, c.name, c.id)}
-                          className="text-left font-medium text-chocolate text-sm group-hover:text-primary transition-colors flex-1 cursor-pointer"
-                        >
-                          <span className="block">{itemName}</span>
-                          {price && <span className="block text-xs font-semibold text-primary mt-0.5">{price}</span>}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleQuickAdd(itemName, c.name, c.id, price)}
-                          aria-label={`Add ${itemName} to cart`}
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 cursor-pointer"
-                        >
-                          <Plus className="size-4" />
-                        </button>
-                      </li>
-                    );
-                  })}
+                <ul className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+                  {filteredItems.map((itemName) => renderMenuItem(itemName, c))}
                 </ul>
               </div>
             </section>
@@ -249,29 +273,8 @@ function Shop() {
                 <p className="text-xs font-medium text-accent mt-1 uppercase tracking-wider">
                   {c.note || "Available on pre-order only"}
                 </p>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {c.items.map((i) => {
-                    const price = getProductPrice(i);
-                    return (
-                      <li
-                        key={i}
-                        className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 font-medium text-chocolate text-sm transition-colors hover:border-accent"
-                      >
-                        <div className="flex-1 pr-2">
-                          <span className="block">{i}</span>
-                          {price && <span className="block text-xs font-semibold text-primary mt-0.5">{price}</span>}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleQuickAdd(i, c.name, c.id, price)}
-                          aria-label={`Order ${i}`}
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-accent hover:bg-accent hover:text-accent-foreground transition-all"
-                        >
-                          <Plus className="size-3.5" />
-                        </button>
-                      </li>
-                    );
-                  })}
+                <ul className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {c.items.map((itemName) => renderMenuItem(itemName, c))}
                 </ul>
               </div>
             </section>
